@@ -1,0 +1,21 @@
+/* Homepage audience and service section — visual-only study. */
+html[data-theme="light"] #serve{--sv-bg:#f4f3ee;--sv-ink:#152d3d;--sv-copy:#476171;--sv-panel:#fff;--sv-line:#cbdadf;--sv-accent:#28648c}
+html:not([data-theme="light"]) #serve{--sv-bg:#0e1c2b;--sv-ink:#f0f7f8;--sv-copy:#c2d6df;--sv-panel:#142b3d;--sv-line:#3c5868;--sv-accent:#a8d1f1}
+#serve{background:var(--sv-bg)!important;color:var(--sv-ink)!important;padding:clamp(80px,8vw,120px) 0!important}
+#serve .shell{max-width:1200px}
+#serve .serve-head{display:grid!important;grid-template-columns:1.1fr .9fr!important;gap:70px!important;align-items:end!important}
+#serve .serve-head .ey{color:var(--sv-accent)!important;font:600 13px/1.4 Inter,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;background:none!important;-webkit-text-fill-color:currentColor!important;animation:none!important;margin-bottom:23px}
+#serve h2.serve-h{font:400 clamp(42px,4.6vw,64px)/1.08 Georgia,serif!important;letter-spacing:-.04em!important;color:var(--sv-ink)!important;margin:0!important;max-width:13ch}
+#serve .serve-intro{color:var(--sv-copy)!important;font:400 17px/1.7 Inter,system-ui,sans-serif!important;max-width:49ch;margin:0!important}
+#serve .serve-cols{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:auto 1fr!important;gap:14px!important;margin-top:60px!important;padding:0!important;border:0!important}
+#serve .serve-cols>.serve-k{display:block!important;grid-column:1/-1!important;grid-row:1!important;padding:0 0 14px!important;margin:0!important;border:0!important;color:var(--sv-accent)!important;font:600 12px/1.4 Inter,system-ui,sans-serif!important}
+#serve .serve-col,#serve .serve-col:nth-of-type(n){display:flex!important;flex-direction:column!important;grid-row:2!important;grid-column:auto!important;background:var(--sv-panel)!important;border:1px solid var(--sv-line)!important;border-radius:8px!important;padding:28px!important;min-width:0!important}
+#serve .serve-col h3{color:var(--sv-ink)!important;font:400 28px/1.15 Georgia,serif!important;letter-spacing:-.025em;margin:0 0 16px!important;align-items:center!important;gap:10px!important}
+#serve .serve-col h3 i{width:7px!important;height:7px!important;border-radius:50%!important}
+#serve .serve-col>p{color:var(--sv-copy)!important;font:400 15px/1.65 Inter,system-ui,sans-serif!important;min-height:100px;margin:0 0 18px!important}
+#serve .serve-col ul{display:block!important;margin:0!important;padding:0!important;list-style:none!important;border-top:1px solid var(--sv-line)!important}
+#serve .serve-col ul:before{display:none!important;content:none!important}
+#serve .serve-col li{color:var(--sv-ink)!important;font:400 14px/1.65 Inter,system-ui,sans-serif!important;padding:15px 0!important;border:0!important;border-bottom:1px solid var(--sv-line)!important}
+#serve .serve-col li:last-child{border-bottom:0!important;padding-bottom:0!important}
+@media(max-width:900px){#serve .serve-head{grid-template-columns:1fr!important;gap:22px!important}#serve .serve-cols{grid-template-columns:1fr!important;grid-template-rows:auto!important;gap:12px!important;margin-top:40px!important}#serve .serve-cols>.serve-k{grid-column:1!important;grid-row:auto!important}#serve .serve-col,#serve .serve-col:nth-of-type(n){grid-column:1!important;grid-row:auto!important;padding:24px!important}#serve .serve-col>p{min-height:0!important;margin-bottom:22px!important}}
+@media(prefers-reduced-motion:reduce){#serve *,#serve *::before,#serve *::after{animation:none!important;transition:none!important}}
