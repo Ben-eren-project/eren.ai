@@ -151,6 +151,17 @@ details summary:focus-visible{outline:2px solid var(--azure);outline-offset:4px}
 <link rel="stylesheet" href="eren-polish.css">
 <link rel="stylesheet" href="eren-light.css">
 <link rel="stylesheet" href="horizon-pages.css">
+<style>
+/* Give the headline room to breathe beside the pricing summary. */
+body.hp-pricing header.subhero .subhero-in h1{font-size:clamp(42px,4.4vw,64px)!important;line-height:1.12!important;letter-spacing:-.035em!important;max-width:100%}
+@media(max-width:600px){body.hp-pricing header.subhero .subhero-in h1{font-size:clamp(38px,9vw,50px)!important;max-width:100%}}
+/* The summary stays light in both themes. */
+html body.hp-pricing header.subhero .hp-visual p{color:#405968!important;-webkit-text-fill-color:#405968!important}
+/* The light theme gives this hero a light background; keep its copy readable. */
+html[data-theme="light"] body.hp-pricing header.subhero h1{color:#142b3d!important;-webkit-text-fill-color:#142b3d!important}
+html[data-theme="light"] body.hp-pricing header.subhero .subhero-in p{color:#405968!important;-webkit-text-fill-color:#405968!important}
+html[data-theme="light"] body.hp-pricing header.subhero .subhero-in .ey{color:#2361a3!important;-webkit-text-fill-color:#2361a3!important}
+</style>
 </head><body class="page-pricing hp-preview hp-pricing">
 
 <nav><div class="nav-in">
@@ -161,8 +172,8 @@ details summary:focus-visible{outline:2px solid var(--azure);outline-offset:4px}
 
 <header class="subhero"><div class="glow"></div><div class="shell subhero-in">
   <div class="ey grad-text">Working with Eren</div>
-  <h1 style="color:#e8f4f8!important">Clarity first.<br>Commitment by choice.</h1>
-  <p style="color:#e8f4f8!important">Start with a free First Look. Pay for a defined diagnosis if it makes sense, then decide whether to commission a separately quoted Build.</p>
+  <h1>Clarity first.<br>Commitment by choice.</h1>
+  <p>Start with a free First Look. Pay for a defined diagnosis if it makes sense, then decide whether to commission a separately quoted Build.</p>
 </div><aside aria-label="A clear path forward" class="hp-visual"><div class="hp-visual-top"><span>EREN FOR BUSINESS</span><span>THE WORK</span></div><h2>A clear path forward</h2><div class="hp-visual-rows"><div><span>01</span><strong>First Look · Free</strong><span aria-hidden="true">↗</span></div><div><span>02</span><strong>Diagnose · $750</strong><span aria-hidden="true">↗</span></div><div><span>03</span><strong>Build · From $1,500</strong><span aria-hidden="true">↗</span></div></div><p>First Look → Diagnose → agreed Build</p></aside></header>
 
 <section><div class="shell">
@@ -307,3 +318,4 @@ details summary:focus-visible{outline:2px solid var(--azure);outline-offset:4px}
 <script src="eren-polish.js" defer></script>
 <script src="eren-theme.js" defer></script>
 </body></html>
+
