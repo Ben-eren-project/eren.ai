@@ -1,0 +1,125 @@
+/* Home only. Reuse Eren’s existing light and dark palette and CTA. */
+@font-face {
+  font-family: ErenSans;
+  src: url("demos/eren-agent/fonts/inter-latin-var.woff") format("woff");
+  font-weight: 100 900;
+  font-display: swap;
+}
+.page-index nav:not(.scrolled) { border-bottom: none }
+.page-index nav, .opening { font-family: ErenSans, sans-serif }
+#home-intro {
+  background: var(--bg);
+  color: var(--ink);
+  isolation: isolate;
+  overflow: clip;
+}
+.opening .composition { position: relative; margin-inline: auto }
+.opening .message { position: relative; z-index: 1 }
+#home-intro h1 {
+  margin: 0;
+  font: 400 var(--display)/1.045 Georgia, serif !important;
+  color: var(--ink) !important;
+  letter-spacing: -.05em !important;
+}
+#home-intro p {
+  max-width: 45ch;
+  margin: 0;
+  color: var(--sub) !important;
+  font-size: clamp(1rem, 1.33vw, 1.1875rem);
+  line-height: 1.55;
+  letter-spacing: -.018em;
+  text-wrap: pretty;
+}
+#home-intro .statement { margin-top: clamp(1.35rem,2vw,1.85rem) }
+.opening .invitation {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: clamp(1.8rem,2.5vw,2.3rem);
+  color: var(--muted);
+  font-size: .9375rem;
+}
+#home-intro .first-link {
+  min-height: 54px;
+  padding: .9rem 1.45rem !important;
+  font-size: .97rem !important;
+  font-weight: 550 !important;
+  gap: 1.2rem;
+}
+#home-intro .first-link:focus-visible { outline: 3px solid var(--azure); outline-offset: 5px }
+.opening .sculpture { pointer-events: none; user-select: none }
+.opening img { width: 100%; height: auto; display: block }
+html[data-theme="light"] .opening .night,
+html:not([data-theme="light"]) .opening .day { display: none }
+@media (prefers-reduced-motion: no-preference) {
+  .opening .sculpture img { animation: settle 1.2s cubic-bezier(.22,.66,.2,1) both }
+  .opening .message > * { animation: arrive .68s cubic-bezier(.2,.65,.3,1) both }
+  .opening .message > :nth-child(2) { animation-delay: 70ms }
+  .opening .message > :nth-child(3) { animation-delay: 140ms }
+  .opening .first-link svg { transition: transform .22s }
+  .opening .first-link:hover svg { transform: translateX(4px) }
+  @keyframes settle { from { transform: translateY(2%) scale(.975) } }
+  @keyframes arrive { from { transform: translateY(14px); opacity: .25 } }
+}
+@media (max-width: 760px) {
+  #home-intro { --display: 9.5vw }
+  .opening .invitation { gap: .85rem; font-size: .875rem }
+  #home-intro .first-link { font-size: .92rem !important; gap: .7rem; padding: .8rem 1.15rem !important; min-height: 50px }
+}
+@media (max-width: 370px) {
+  .opening .invitation > span { display: none }
+}
+
+.desk .composition {
+  display:grid;
+  grid-template-columns: 47% 1fr;
+  align-items: center;
+  gap: clamp(3rem, 6vw, 8rem);
+  max-width: 1650px;
+  --display: min(5.1vw,5.25rem);
+}
+.desk .sculpture { grid-area: 1/1; overflow:hidden }
+.desk .sculpture img { height: clamp(570px,50vw,840px); object-fit: cover }
+.desk .message { padding: 3.75rem 1rem 3.75rem 0 }
+.desk .examples {
+  position:relative;
+  padding:0;
+  margin: clamp(1.3rem,2.2vw,2.25rem) 0 0;
+  border:0;
+  min-width:0;
+}
+.desk :is(legend, input) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.desk label {
+  display:inline-flex; align-items:center; justify-content:center; min-height:44px;
+  font-size:clamp(.875rem,1.1vw,1rem); font-weight:550;
+  cursor:pointer; margin-right:clamp(1rem,1.9vw,2rem);
+}
+html body #home-intro .examples :checked + label,
+html body #home-intro .examples label:hover { color:var(--azure) !important }
+.desk :checked + label { text-decoration:underline; text-underline-offset: .55em; text-decoration-thickness: .15em }
+.desk :focus-visible + label { outline:3px solid var(--azure); outline-offset:4px }
+.explanation { display:grid; margin-top:1.2rem; padding-right:2rem }
+.explanation p { grid-area:1 / 1; visibility:hidden }
+#requests:checked ~ .explanation p:first-child,
+#quotes:checked ~ .explanation p:nth-child(2),
+#follow:checked ~ .explanation p:last-child { visibility:visible }
+@media (prefers-reduced-motion:no-preference) {
+  .desk .sculpture img { animation-name:key-focus }
+  @keyframes key-focus { from { transform:scale(1.07) } }
+}
+@media (max-width: 960px) {
+  .desk .composition { grid-template-columns:42% 1fr; gap:4vw; --display:5.75vw }
+  .desk label { margin-right:.85rem }
+  .explanation { padding:0 }
+}
+@media (max-width: 760px) {
+  .desk .composition { display:flex; flex-direction:column; align-items:stretch; gap:0; --display:10.2vw }
+  .desk .message { padding: 2.8rem 6% 2.25rem }
+  .desk .sculpture img { height: clamp(270px,78vw,390px) }
+  .desk .examples { margin-top:1.15rem }
+  .explanation { margin-top:.85rem }
+}
+@media (max-width:350px) {
+  .desk label { margin-right:.45rem; font-size:.83rem }
+}
