@@ -1,0 +1,121 @@
+/* Home only. Keep the existing theme switch and navigation behavior. */
+@font-face {
+  font-family: HomeSans;
+  src: url("demos/second-rise/fonts/dmsans-var.woff") format("woff");
+  font-weight: 100 900;
+  font-display: swap;
+}
+html .page-index nav:not(.scrolled) {
+  background: var(--home-bg) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html body.page-index nav .nav-in .btn.sm {
+  background:var(--home-button) !important;
+  color:var(--home-label) !important;
+  border-color:transparent !important;
+}
+.page-index nav .btn.sm:hover { transform:translateY(-2px) }
+.page-index .opening {
+  background:var(--home-bg);
+  color:var(--home-ink);
+  font-family:HomeSans,Arial,sans-serif;
+  overflow:clip;
+  position:relative;
+  isolation:isolate;
+}
+html body.page-index header#home-intro :is(h1, p, summary, label, dt, dd, figcaption) { color:inherit !important }
+html body.page-index header#home-intro p.intro { color:var(--home-sub) !important }
+.page-index .opening h1 {
+  margin:0;
+  color:inherit !important;
+  text-wrap:balance;
+}
+.opening p, .opening figure { margin:0 }
+.opening .intro {
+  font-size:clamp(1.06rem,1.37vw,1.25rem);
+  letter-spacing:-.018em;
+  line-height:1.52;
+  text-wrap:pretty;
+  color:var(--home-sub);
+}
+html body .opening .first-link {
+  background:var(--home-button);
+  color:var(--home-label) !important;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:1.2rem;
+  padding:.94rem 1.5rem;
+  font:650 1rem/1.4 HomeSans,Arial,sans-serif;
+  border-radius:2em;
+  text-decoration:none;
+}
+.opening .first-link:hover svg { transform:translateX(4px) }
+.opening .first-link:active { transform:translateY(2px) }
+html body.page-index .opening :focus-visible {
+  outline:3px solid var(--home-ink) !important;
+  outline-offset:5px;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .opening .first-link svg { transition:transform .2s ease }
+}
+@media (max-width:360px) {
+  html body .opening .first-link { padding-inline:1rem; gap:.6rem; font-size:.95rem }
+}
+
+@font-face {
+  font-family: River;
+  src:url("demos/second-rise/fonts/dmserifdisplay-400.woff") format("woff");
+  font-display:swap;
+}
+@font-face {
+  font-family: River;
+  src:url("demos/second-rise/fonts/dmserifdisplay-italic.woff") format("woff");
+  font-style:italic;
+  font-display:swap;
+}
+:root {
+  --home-bg:#101c34; --home-ink:#ffefcf; --home-sub:#e2e8ed;
+  --home-button:#ffce93; --home-label:#142535;
+  --deep:#09172b; --far:#665878; --mid:#263450; --mist:#ec966f;
+  --brick:#435174; --lit:#ffdc9e; --sky:#2a3956;
+}
+html[data-theme="light"] {
+  --home-bg:#dfefee; --home-ink:#103a40; --home-sub:#234951;
+  --home-button:#103a40; --home-label:#fff9ec;
+  --deep:#123d45; --far:#65918a; --mid:#376964; --mist:#ffba7b;
+  --brick:#d07446; --lit:#fff3c7; --sky:#feeed6;
+}
+.page-index .river {
+  background:linear-gradient(var(--home-bg) 25%,var(--sky) 60%,var(--mist) 86%);
+  text-align:center;
+}
+.river::after {
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.09;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.81' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='1' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+}
+.town-copy { padding:clamp(3.25rem,5vw,6rem) 1rem 0; position:relative; z-index:1 }
+.river .region { display:flex; justify-content:center; align-items:center; gap:.45rem; font-weight:600; font-size:.93rem; margin-bottom:1.5rem }
+.page-index .river h1 {
+  font:400 clamp(2.25rem,6.7vw,7rem)/.99 River,Georgia,serif !important;
+  letter-spacing:-.048em !important;
+}
+.river .intro { max-width:34rem; margin:1.55rem auto 1.8rem; text-wrap:balance }
+.river .terms { font-size:.9rem; margin:.83rem auto 0; color:var(--home-sub) }
+.riverbank { margin-top:clamp(-7rem,-7vw,-3rem); width:100%; height:clamp(260px,26.39vw,520px) }
+.riverbank svg { width:100%; height:100%; display:block }
+@media(max-width:940px){
+  .riverbank { margin-top:-1.7rem }
+  .page-index .river h1 { font-size:clamp(2.25rem,8.5vw,5rem) !important }
+}
+@media(max-width:650px){
+  .town-copy { padding:3.5rem 1.1rem 0 }
+  .page-index .river h1 { font-size:clamp(2.9rem,12.7vw,4.2rem) !important; line-height:1.02 !important }
+  .river .intro { max-width:24rem; margin:1.35rem auto 1.6rem }
+  .riverbank { margin-top:.8rem; height:clamp(204px,46vw,240px); width:152%; margin-left:-26% }
+  .west { transform:translateX(150px) }
+  .east { transform:translateX(-155px) }
+  .riverbank circle[cx="720"] { transform:translate(-141px,-57px) scale(1.2) }
+  .page-index .river { background:linear-gradient(var(--home-bg) 33%,var(--sky) 72%,var(--mist) 91%) }
+}
