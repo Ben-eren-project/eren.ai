@@ -1,0 +1,96 @@
+/* Home only. Reuse Eren’s existing light and dark palette and CTA. */
+@font-face {
+  font-family: ErenSans;
+  src: url("demos/eren-agent/fonts/inter-latin-var.woff") format("woff");
+  font-weight: 100 900;
+  font-display: swap;
+}
+.page-index nav:not(.scrolled) { border-bottom: none }
+.page-index nav, .opening { font-family: ErenSans, sans-serif }
+#home-intro {
+  background: var(--bg);
+  color: var(--ink);
+  isolation: isolate;
+  overflow: clip;
+}
+.opening .composition { position: relative; margin-inline: auto }
+.opening .message { position: relative; z-index: 1 }
+#home-intro h1 {
+  margin: 0;
+  font: 400 var(--display)/1.045 Georgia, serif !important;
+  color: var(--ink) !important;
+  letter-spacing: -.05em !important;
+}
+#home-intro p {
+  max-width: 45ch;
+  margin: 0;
+  color: var(--sub) !important;
+  font-size: clamp(1rem, 1.33vw, 1.1875rem);
+  line-height: 1.55;
+  letter-spacing: -.018em;
+  text-wrap: pretty;
+}
+#home-intro .statement { margin-top: clamp(1.35rem,2vw,1.85rem) }
+.opening .invitation {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: clamp(1.8rem,2.5vw,2.3rem);
+  color: var(--muted);
+  font-size: .9375rem;
+}
+#home-intro .first-link {
+  min-height: 54px;
+  padding: .9rem 1.45rem !important;
+  font-size: .97rem !important;
+  font-weight: 550 !important;
+  gap: 1.2rem;
+}
+#home-intro .first-link:focus-visible { outline: 3px solid var(--azure); outline-offset: 5px }
+.opening .sculpture { pointer-events: none; user-select: none }
+.opening img { width: 100%; height: auto; display: block }
+html[data-theme="light"] .opening .night,
+html:not([data-theme="light"]) .opening .day { display: none }
+@media (prefers-reduced-motion: no-preference) {
+  .opening .sculpture img { animation: settle 1.2s cubic-bezier(.22,.66,.2,1) both }
+  .opening .message > * { animation: arrive .68s cubic-bezier(.2,.65,.3,1) both }
+  .opening .message > :nth-child(2) { animation-delay: 70ms }
+  .opening .message > :nth-child(3) { animation-delay: 140ms }
+  .opening .first-link svg { transition: transform .22s }
+  .opening .first-link:hover svg { transform: translateX(4px) }
+  @keyframes settle { from { transform: translateY(2%) scale(.975) } }
+  @keyframes arrive { from { transform: translateY(14px); opacity: .25 } }
+}
+@media (max-width: 760px) {
+  #home-intro { --display: 9.5vw }
+  .opening .invitation { gap: .85rem; font-size: .875rem }
+  #home-intro .first-link { font-size: .92rem !important; gap: .7rem; padding: .8rem 1.15rem !important; min-height: 50px }
+}
+@media (max-width: 370px) {
+  .opening .invitation > span { display: none }
+}
+
+.current .composition {
+  text-align: center;
+  --display: clamp(4rem,6.85vw,6.75rem);
+}
+.current .message { padding: clamp(4.25rem,5.5vw,6.5rem) 1rem 0 }
+#home-intro.current .statement { margin-inline: auto; max-width: min(45vw, 54ch); text-wrap: balance }
+.current .invitation { justify-content: center }
+.current .sculpture {
+  margin-top: max(-15.5vw,-17rem);
+  height: clamp(310px,40vw,710px);
+}
+.current .sculpture img { height: 100% }
+@media(max-width: 1150px) {
+  #home-intro.current .statement { max-width: 31rem }
+  .current .sculpture { margin-top: -10vw }
+}
+@media(max-width: 760px) {
+  .current .composition { --display: 10.4vw }
+  .current .message { padding-top: clamp(3.7rem, 8vh, 6rem) }
+  .current .sculpture { margin-top: -1rem; height: clamp(226px,50vw,325px); width: 120%; margin-inline: -10% }
+  .current .sculpture img { animation-name: drift-in }
+  @keyframes drift-in { from { transform:translateY(3%) } }
+}
