@@ -23,13 +23,12 @@ const sb=$('#svb'),sd=sb.parentNode,so=o=>{sd.classList.toggle('open',o);sb.setA
 /* motion: GSAP */
 if(window.gsap&&!calm){gsap.registerPlugin(ScrollTrigger,SplitText);
  document.fonts.ready.then(()=>{
- if(home)gsap.timeline({defaults:{ease:'expo.out'}}).fromTo('.hero .ph',{clipPath:'inset(16% 26% 22% 26%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1.5,ease:'expo.inOut'}).fromTo('#hi',{scale:1.28},{scale:1,duration:1.9},0).from('h1 .ln>span',{yPercent:112,duration:1.15,stagger:.09},1.0).from('.hp,.nav>*',{opacity:0,y:14,duration:.9,stagger:.05},1.2);
- else{if($('.hero #hi'))gsap.fromTo('#hi',{scale:1.09},{scale:1,duration:1.6,ease:'expo.out'});if($('h1 .ln'))gsap.from('h1 .ln>span',{yPercent:112,duration:1,stagger:.08,ease:'expo.out'});}
- if($('.hero #hi'))gsap.to('#hi',{yPercent:-9,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
- const say=$('#say');if(say&&say.tagName!=='H1'){const sp=new SplitText(say,{type:'words'});gsap.fromTo(sp.words,{opacity:.16},{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:'#say',start:'top 82%',end:'bottom 45%',scrub:.6}});}
- $$('.intro figure img,.sty figure img,.wide img,.g2p img,.crn>img').forEach(i=>gsap.fromTo(i,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:1.2,ease:'expo.inOut',scrollTrigger:{trigger:i.parentNode,start:'top 86%'}}));
+ /* the opening is CSS only (see style.css). Anything already on screen when this runs is left alone, so nothing shows, vanishes and comes back. */
+ const below=i=>i.getBoundingClientRect().top>innerHeight;
+ const say=$('#say');if(say&&say.tagName!=='H1'&&below(say)){const sp=new SplitText(say,{type:'words'});gsap.fromTo(sp.words,{opacity:.16},{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:'#say',start:'top 82%',end:'bottom 45%',scrub:.6}});}
+ $$('.intro figure img,.sty figure img,.wide img,.g2p img,.crn>img').filter(i=>below(i.parentNode)).forEach(i=>{gsap.set(i,{clipPath:'inset(0 0 100% 0)'});const go=()=>gsap.to(i,{clipPath:'inset(0 0 0% 0)',duration:1,ease:'power3.out'});ScrollTrigger.create({trigger:i.parentNode,start:'top 86%',once:true,onEnter:()=>{i.loading='eager';i.decode().then(go,go)}})});
  $$('.st .im img,.cr .im img,.cl>img').forEach(i=>gsap.fromTo(i,{yPercent:-5},{yPercent:5,ease:'none',scrollTrigger:{trigger:i.parentNode,start:'top bottom',end:'bottom top',scrub:true}}));
- $$('.mt h2,.st h2,.wk h2,.cr h2,.cl h2,.fin h2,.ins header h2,.days header h2,.rr h2,.cmp h2,.wont h2').forEach(h=>{SplitText.create(h,{type:'lines',linesClass:'l_',autoSplit:true,onSplit:s=>gsap.from(s.lines,{y:46,opacity:0,duration:1.1,stagger:.08,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 88%'}})})});
+ $$('.mt h2,.st h2,.wk h2,.cr h2,.cl h2,.fin h2,.ins header h2,.days header h2,.rr h2,.cmp h2,.wont h2').filter(below).forEach(h=>{SplitText.create(h,{type:'lines',linesClass:'l_',autoSplit:true,onSplit:s=>gsap.from(s.lines,{y:46,opacity:0,duration:1.1,stagger:.08,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 88%'}})})});
  if(home)gsap.matchMedia().add('(min-width:901px)',()=>{const t=ScrollTrigger.create({trigger:'.sv',start:'top top',end:()=>'+='+innerHeight*2.4,pin:'.sv .stick',onUpdate:s=>sv(Math.min(4,Math.floor(s.progress*5)))});$$('#svl button').forEach((b,i)=>b.onclick=()=>scrollTo({top:t.start+(t.end-t.start)*(i+.5)/5,behavior:'smooth'}));});
  ScrollTrigger.refresh();});}
 else if(home)$$('#svl button').forEach((b,i)=>b.onclick=()=>sv(i));
