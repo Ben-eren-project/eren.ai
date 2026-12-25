@@ -5,114 +5,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Contact Eren | Discuss Your Business</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:ital,wght@1,400&display=swap">
-<style>
-  :root{--bg:#080D18;--panel:#0D1830;--ink:#EDF2FB;--sub:#AAB7D0;--muted:#7A87A4;--faint:#59668A;--navy:#1B3A6B;--azure:#57A2E8;--line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.16);--grad:linear-gradient(120deg,#57a2e8,#2f62b8 45%,#122a52);--good:#4ADE9E;color-scheme:dark}
-  *{box-sizing:border-box}html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration:none}
-  .shell{max-width:820px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
-  @keyframes drift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(8,13,24,.72);border-bottom:1px solid var(--line)}
-  .nav-in{max-width:1160px;margin:0 auto;padding:14px clamp(20px,4vw,40px);display:flex;align-items:center;justify-content:space-between}
-  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.03em}
-  .brand .mark{width:26px;height:26px;flex:none}
-  .nav-r a{font-size:14px;font-weight:600;color:var(--sub)}.nav-r a:hover{color:var(--ink)}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
 
-  .head{padding:clamp(48px,8vw,84px) 0 clamp(20px,3vw,30px);text-align:center}
-  .ey{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;background:var(--grad);background-size:200% 200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:drift 14s ease-in-out infinite}
-  h1{font-size:clamp(32px,5vw,52px);font-weight:800;letter-spacing:-.03em;margin:14px 0 0;text-wrap:balance}
-  .head p{font-size:17px;color:var(--sub);max-width:52ch;margin:16px auto 0}
-  .steps-mini{display:flex;justify-content:center;gap:8px 22px;flex-wrap:wrap;margin:22px 0 0;font-size:13px;color:var(--muted)}
-  .steps-mini b{color:var(--azure)}
-
-  form{padding:clamp(20px,4vw,36px) 0 90px;display:flex;flex-direction:column;gap:30px}
-  fieldset{border:none;margin:0;padding:0}
-  .sh{display:flex;align-items:baseline;gap:11px;margin-bottom:14px;padding-bottom:11px;border-bottom:1px solid var(--line)}
-  .sh .i{font-size:12px;font-weight:700;color:var(--azure)}
-  .sh h3{font-size:16px;font-weight:700;margin:0}
-  label{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-  .req{color:var(--azure)}
-  .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .f{display:flex;flex-direction:column;gap:6px}.f.full{grid-column:1/-1}
-  input,textarea{font-family:inherit;font-size:15px;color:var(--ink);background:rgba(255,255,255,.03);border:1px solid var(--line-2);border-radius:11px;padding:12px 14px;width:100%}
-  textarea{resize:vertical;min-height:80px;line-height:1.55}
-  input::placeholder,textarea::placeholder{color:var(--muted)}
-  input:focus,textarea:focus{outline:none;border-color:var(--azure);box-shadow:0 0 0 3px rgba(87,162,232,.18)}
-  .checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .check{display:flex;align-items:center;gap:11px;border:1px solid var(--line-2);border-radius:11px;padding:13px 15px;cursor:pointer;font-size:14.5px;font-weight:600;background:rgba(255,255,255,.02)}
-  .check:hover{border-color:var(--azure)}
-  .check input{width:17px;height:17px;flex:none;accent-color:var(--azure)}
-  .check:has(input:checked){border-color:var(--azure);background:rgba(87,162,232,.10)}
-  .submit-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-  .btn{font-family:inherit;font-weight:700;font-size:15px;color:#fff;border:none;cursor:pointer;border-radius:11px;padding:15px 28px;background:var(--grad);background-size:220% 220%;box-shadow:0 12px 30px -12px rgba(63,123,214,.6);transition:filter .15s}
-  .btn:hover{filter:brightness(1.09)}
-  .err{font-size:13px;color:#ffb4b4;font-weight:600}
-  .trust{margin-top:2px;font-size:12.5px;color:var(--muted)}
-
-  .done{display:none;text-align:center;padding:40px 0 100px}
-  .done.show{display:block}
-  .done .ok{width:60px;height:60px;border-radius:50%;background:rgba(74,222,158,.14);color:var(--good);font-size:30px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
-  .done h2{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:0 0 10px}
-  .done p{color:var(--sub);max-width:46ch;margin:0 auto}
-  @media(max-width:640px){.fields,.checks{grid-template-columns:1fr}}
-
-/* EREN MOBILE LAYOUT PATCH - BEGIN */
-/* Mobile layout only. Existing HTML, copy, URLs, form logic and scripts stay intact. */
-@media (max-width: 1000px) {
-  /* Keep the original navigation links visible in a second row; no new menu copy. */
-  .nav-in { display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:12px; row-gap:6px; padding-block:10px; }
-  .nav-in .brand { grid-column:1; grid-row:1; min-height:44px; }
-  .nav-r { grid-column:2; grid-row:1; justify-self:end; min-width:0; max-width:100%; }
-  .nav-r a { min-height:44px; display:inline-flex; align-items:center; justify-content:center; text-align:center; }
-  .nav-r .btn { max-width:100%; padding:10px 12px; line-height:1.4; }
-  .nav-links { display:flex; grid-column:1 / -1; grid-row:2; justify-content:center; flex-wrap:wrap; gap:0 20px; }
-  .nav-links a { display:flex; align-items:center; justify-content:center; min-height:44px; padding:5px 3px; text-align:center; }
-  nav a:focus-visible { outline:2px solid var(--azure); outline-offset:2px; border-radius:5px; }
-  /* These elements share .shell, but their padding shorthand erased its gutters. */
-  .shell.hero-in, .shell.subhero-in { padding-inline:clamp(20px,4vw,40px); }
-  .btn { max-width:100%; white-space:normal; text-align:center; overflow-wrap:anywhere; }
-  .shell, .stage, .panel, .f, fieldset { min-width:0; }
-  input:not([type="checkbox"]):not([type="radio"]), textarea, select { font-size:16px; max-width:100%; }
-  input, textarea, button, summary, a { touch-action:manipulation; }
-  .faq summary { min-height:44px; display:flex; align-items:center; }
-  .foot-cols a { min-height:44px; display:flex; align-items:center; margin-bottom:2px; }
-  [id] { scroll-margin-top:150px; }
-}
-@media (max-width: 600px) {
-  .nav-links { display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; gap:0 8px; font-size:13px; }
-  .nav-links a { padding-inline:0; }
-  .hero h1 { font-size:clamp(32px,9vw,40px); line-height:1.1; }
-  .hero-cta { align-items:stretch; }
-  .hero-cta .btn { width:100%; min-height:48px; }
-  .hero-cta .note { width:100%; }
-  .pill { max-width:100%; }
-  .pill .d { flex-shrink:0; }
-  .cta { padding:32px 20px; }
-  .cta .btn, .stage .go .btn { width:100%; min-height:48px; }
-  .how { grid-template-columns:minmax(0,1fr); }
-  .foot-cols { gap:24px; }
-  .submit-row .btn { width:100%; min-height:48px; }
-  .check { min-height:48px; }
-  .stage .txt { min-width:0; }
-  .step { grid-template-columns:44px minmax(0,1fr); gap:12px; }
-  .step .marker { width:44px; }
-  .step:not(:last-child)::before { left:21px; }
-  .short .row { flex-wrap:wrap; }
-  .short .row span:last-child { text-align:left; }
-}
-@media (max-width: 380px) {
-  .flow, .chain { grid-template-columns:minmax(0,1fr); }
-  .tab { flex-basis:100%; }
-  .stage, .short, .quote { padding:22px 18px; }
-}
-
-/* EREN MOBILE LAYOUT PATCH - END */
-#intake [hidden]{display:none!important}
-</style><link rel="stylesheet" href="eren-editorial.css"><link rel="stylesheet" href="flow.css">
 <meta name="description" content="Tell Eren what you want to improve. Request a free First Look or discuss an AI Implementation. No payment or booking is made by submitting this form.">
 <link rel="canonical" href="https://erenforbusiness.com/start.html">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="img/brand/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Eren for Business">
 <meta property="og:title" content="Contact Eren | Discuss Your Business">
@@ -124,263 +21,83 @@
 <meta property="og:image:alt" content="Eren for Business: AI implementation for small businesses">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex,follow">
-<link rel="stylesheet" href="eren-polish.css">
-<link rel="stylesheet" href="eren-light.css">
-<link rel="stylesheet" href="horizon-pages.css">
-<link rel="stylesheet" href="independent-intake.css">
-</head><body class="page-start flow-page hp-preview hp-start">
 
+
+
+
+<link rel="stylesheet" href="contact.css"><link rel="stylesheet" href="brand.css">
+</head>
+<body class="page-start">
 <nav><div class="nav-in">
-  <a class="brand" href="index.html"><span class="mark"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="6.5" width="2.6" height="19" rx="1.3" fill="#57A2E8"/><rect x="7" y="6.5" width="17" height="2.6" rx="1.3" fill="#57A2E8"/><rect x="7" y="15" width="11.5" height="2.6" rx="1.3" fill="#8FC3F2"/><rect x="7" y="22.9" width="17" height="2.6" rx="1.3" fill="#57A2E8"/></svg></span>Eren</a>
-  <div class="nav-r"><a href="index.html">← Back to site</a></div>
+  <a class="brand" href="index.html"><span class="hawk" aria-hidden="true"></span>Eren</a>
+  <div class="nav-r"><a href="index.html">Back to site</a></div>
 </div></nav>
 
-<div class="flow">
-  <main class="flow-main">
-    <div class="flow-head">
-      <p class="flow-pkg" id="packageEy">Package 1 · Eren AI Implementation</p>
-      <div class="flow-progress" aria-hidden="true"><span class="flow-bar"><i></i></span><span class="flow-count">1 of 3</span></div>
-      <span class="flow-live" aria-live="polite"></span>
-    </div>
-
-    <noscript><p style="border:1px solid #3F7BD6;background:rgba(63,123,214,.08);color:#EDF2FB;border-radius:12px;padding:16px 18px;margin:22px 0 0;font-size:15px;line-height:1.6">This form needs JavaScript to send. If it's turned off, email <a href="mailto:ben@erenforbusiness.com" style="color:#57A2E8;text-decoration:underline">ben@erenforbusiness.com</a> with your business name and what you'd like Eren to look at, or call <a href="tel:+18155200102" style="color:#57A2E8;text-decoration:underline">(815) 520-0102</a>. Both reach the same place.</p></noscript>
-
+<main class="ct">
+  <section class="ct-card">
+    <h1 id="title">Request a free First Look</h1>
+    <noscript><p class="ct-note">This form needs JavaScript to send. Email <a href="mailto:ben@erenforbusiness.com">ben@erenforbusiness.com</a> or call <a href="tel:+18155200102">(815) 520-0102</a> instead.</p></noscript>
     <form id="intake" novalidate>
-      <fieldset class="step" data-step="business">
-        <h1 class="step-title" id="packageTitle">Discuss an AI Implementation.</h1>
-        <p class="step-why" id="packageIntro">Describe the part of your business you want AI to take on. We’ll confirm the scope and one fixed price with you before paid work starts.</p>
-        <div class="step-body">
-          <p class="sub">About your business</p>
-          <div class="fields">
-            <div class="f"><label for="business">Business name <span class="req">*</span></label><input id="business" autocomplete="organization" maxlength="300" placeholder="Your business name" required></div>
-            <div class="f"><label for="website">Website <span class="opt">if you have one</span></label><input id="website" type="url" inputmode="url" maxlength="500" placeholder="https://yourbusiness.com"></div>
-            <div class="f full"><label for="about">What do you do, and who do you serve?</label><textarea id="about" placeholder="A few sentences are enough. Share your location or service area if it matters."></textarea></div>
-          </div>
-        </div>
-        <p class="step-err" role="alert" hidden></p>
-        <div class="step-nav"><button type="button" class="step-back">Back</button><button type="button" class="step-next">Continue</button></div>
-      </fieldset>
-
-      <fieldset class="step" data-step="problem" data-package="diagnose">
-        <h2 class="step-title">Define the problem</h2>
-        <p class="step-why">One problem, in your own words. Say what you see happening. You don’t need numbers to start.</p>
-        <div class="step-body">
-          <div class="f full"><label for="diagnoseProblem">What part of the work should AI take on? <span class="req">*</span></label><textarea id="diagnoseProblem" style="min-height:130px" placeholder="For example: inquiries come in by phone, form and text, and someone retypes each one into the job list. Describe what happens now." required></textarea></div>
-          <div class="f full"><label for="diagnoseFlow">How does that process work today?</label><textarea id="diagnoseFlow" placeholder="Walk us through what happens, from the first customer contact to the outcome."></textarea></div>
-          <div class="f full"><label for="diagnoseEvidence">What evidence can you share?</label><textarea id="diagnoseEvidence" placeholder="Describe the records or examples available, such as a page, job record or customer feedback. Do not paste private customer information here."></textarea></div>
-          <div class="f full"><label for="diagnoseOutcome">What would a useful fix achieve?</label><textarea id="diagnoseOutcome" placeholder="Describe the change you'd want to see, even if you don't know the solution yet."></textarea></div>
-          <div class="f full"><p class="flow-q" id="focusQ">Where does this problem show up? <span class="opt">Pick any</span></p>
-            <div class="chips" role="group" aria-labelledby="focusQ">
-              <label class="chip"><input type="checkbox" name="focus" value="Website & getting found">Website &amp; getting found</label>
-              <label class="chip"><input type="checkbox" name="focus" value="Getting more customers">Getting more customers</label>
-              <label class="chip"><input type="checkbox" name="focus" value="Saving time on daily work">Saving time on daily work</label>
-              <label class="chip"><input type="checkbox" name="focus" value="Better software & tools">Better software &amp; tools</label>
-            </div></div>
-        </div>
-        <p class="step-err" role="alert" hidden></p>
-        <div class="step-nav"><button type="button" class="step-back">Back</button><button type="button" class="step-next">Continue</button></div>
-      </fieldset>
-
-      <fieldset class="step" data-step="problem" data-package="build">
-        <h2 class="step-title">Your next project</h2>
-        <p class="step-why">Describe the change and what it depends on. You get an exact quote before any work begins.</p>
-        <div class="step-body">
-          <div class="f full"><label for="buildChange">What should AI take on next? <span class="req">*</span></label><textarea id="buildChange" style="min-height:130px" placeholder="For example: restructure service pages, give the team one current job record, or connect tools that require repeated entry." required></textarea></div>
-          <div class="f full"><p class="flow-q" id="stageQ">Has Eren already set something up for you?</p>
-            <div class="chips" role="radiogroup" aria-labelledby="stageQ">
-              <label class="chip"><input type="radio" name="diagnoseStage" value="Yes, an Implementation is live">Yes, an Implementation is live</label>
-              <label class="chip"><input type="radio" name="diagnoseStage" value="Not yet">Not yet</label>
-            </div></div>
-          <div class="f full"><label for="buildFinding">What did we set up, or what would you like improved?</label><textarea id="buildFinding" placeholder="Share the recommendation or decision if you have it. If we haven't worked together yet, leave this blank."></textarea></div>
-          <div class="f full"><label for="buildDeliverable">What do you think needs to change? (If known)</label><textarea id="buildDeliverable" placeholder="Describe the page, process, template, or tool you expect to receive."></textarea></div>
-          <div class="f full"><label for="buildSuccess">How will you know the work is complete?</label><textarea id="buildSuccess" placeholder="What should be easier or more reliable afterward? Include any constraints you already know."></textarea></div>
-          <div class="f full"><label for="buildDependencies">What systems or people does this depend on?</label><textarea id="buildDependencies" placeholder="For example: website platform, booking tool, CRM, approvals, or existing content. Do not send passwords here."></textarea></div>
-          <div class="f full"><label for="buildTiming">Is there a date that matters? <span class="opt">optional</span></label><input id="buildTiming" placeholder="Tell us why the date matters"></div>
-        </div>
-        <p class="step-err" role="alert" hidden></p>
-        <div class="step-nav"><button type="button" class="step-back">Back</button><button type="button" class="step-next">Continue</button></div>
-      </fieldset>
-
-      <fieldset class="step" data-step="contact">
-        <h2 class="step-title">How to reach you</h2>
-        <p class="step-why">So we can reply about your request.</p>
-        <div class="step-body">
-          <div class="fields">
-            <div class="f"><label for="you">Your name <span class="req">*</span></label><input id="you" autocomplete="name" maxlength="200" placeholder="First &amp; last" required></div>
-            <div class="f"><label for="email">Email <span class="req">*</span></label><input id="email" type="email" autocomplete="email" maxlength="200" placeholder="you@business.com" required></div>
-            <div class="f"><label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel" maxlength="60" placeholder="(815) 555-0000"></div>
-            <div class="f"><label for="pref">Best way to reach you</label><input id="pref" maxlength="120" placeholder="Text, call, or email"></div>
-            <div class="f full"><label for="heardFrom">How did you hear about Eren? <span class="opt">optional</span></label><input id="heardFrom" maxlength="200" placeholder="A person, a post, a search, or something else"></div>
-          </div>
-          <div class="review-slot"></div>
-        </div>
-        <div class="send-row"><button type="button" class="step-back">Back</button><button type="submit" class="send" id="sendBtn">Request an AI Implementation conversation</button></div>
-        <span class="err" id="err" role="alert" hidden></span>
-        <div class="trust">This sends your request to Eren. It does not book a call, take payment or start paid work. Please do not enter passwords or sensitive customer records.</div>
-      </fieldset>
+      <div class="ct-f"><label for="you">Full name<span aria-hidden="true">*</span></label><input id="you" autocomplete="name" maxlength="200" placeholder="Full name" required></div>
+      <div class="ct-f"><label for="business">Company<span aria-hidden="true">*</span></label><input id="business" autocomplete="organization" maxlength="300" placeholder="Company name" required></div>
+      <div class="ct-f"><label for="email">Email address<span aria-hidden="true">*</span></label><input id="email" type="email" autocomplete="email" maxlength="200" placeholder="you@company.com" required></div>
+      <div class="ct-f"><label for="message">Message</label><textarea id="message" maxlength="6000" rows="5"></textarea></div>
+      <p class="ct-err" id="err" role="alert" hidden></p>
+      <button type="submit" id="send">Submit</button>
     </form>
+    <div id="done" hidden><p id="doneMsg">We’ll read it and reply by email about the next step. Nothing has been booked and no paid work has started.</p><a class="ct-back" href="index.html">Back to the site</a></div>
+  </section>
 
-    <div class="done" id="done">
-      <div class="ok" aria-hidden="true">✓</div>
-      <h2 id="doneHead">Thanks — your request has been received.</h2>
-      <p id="doneMsg">We'll review the details and contact you about the next step. No call has been booked and no paid work has started.</p>
-    </div>
-  </main>
-
-  <aside class="flow-preview" aria-label="Preview of your request">
-    <div class="flow-preview-in">
-      <div class="flow-sheet-wrap">
-        <div class="flow-sheet">
-          <div class="flow-sheet-top"><span>Your request</span><span id="sheetPkg">Eren</span></div>
-          <dl>
-            <div class="row"><dt>Business</dt><dd class="big" data-preview="business" style="--w:52%"></dd></div>
-            <div class="row"><dt>Website</dt><dd data-preview="website" style="--w:44%"></dd></div>
-            <div class="row"><dt>What they do</dt><dd data-preview="about" data-max="140" style="--w:78%"></dd></div>
-            <div class="row"><dt>What to look at</dt><dd data-preview="diagnoseProblem|buildChange" data-max="180" style="--w:86%"></dd></div>
-            <div class="row" data-package-row="diagnose"><dt>Where it shows up</dt><dd class="pills" data-preview-group="focus" style="--w:40%"></dd></div>
-            <div class="row"><dt>Reply to</dt><dd data-preview="you" style="--w:36%"></dd><dd data-preview="email" style="--w:50%"></dd><dd data-preview="pref" style="--w:20%"></dd></div>
-          </dl>
-        </div>
-      </div>
-      <p class="flow-note" style="color:#e3f1f5!important"><b style="color:#e3f1f5!important">What happens next.</b> We read your request, then contact you about the next step. A paid Implementation starts only after you agree to it.</p>
-    </div>
+  <aside class="ct-card ct-side">
+    <h2>Call us directly</h2>
+    <p class="ct-who"><b>Ben</b><span>Founder, Eren</span></p>
+    <p class="ct-say">Rather talk it through? Call and ask.</p>
+    <a class="ct-tel" href="tel:+18155200102">(815) 520-0102<span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </aside>
-</div>
+</main>
 
 <script src="lead-source.js"></script>
 <script>
 (function(){
-  // Set this to the verified Eren Ops origin when the site and API are hosted separately.
-  // Empty means the API is available on this page's origin.
-  var EREN_API = "https://eren-ops.onrender.com";
-  var packages = {
-    diagnose: {ey:"Package 1 · Eren AI Implementation", title:"Discuss an AI Implementation.",
-      intro:"Describe the part of your business you want AI to take on. We’ll confirm the scope and one fixed price with you before paid work starts.",
-      button:"Request an AI Implementation conversation", primary:"diagnoseProblem",
-      fields:[["Business context","about"],["Work for AI to take on","diagnoseProblem"],["Current process","diagnoseFlow"],["Evidence available","diagnoseEvidence"],["Desired outcome","diagnoseOutcome"]]},
-    build: {ey:"Next project · Existing clients", title:"Discuss your next project.",
-      intro:"Tell us what we set up before and what you want AI to take on next. Each project has its own fixed price, agreed before it starts.",
-      button:"Ask about a next project", primary:"buildChange",
-      fields:[["Business context","about"],["Change requested","buildChange"],["What we set up or what to improve","buildFinding"],["Expected deliverable","buildDeliverable"],["Acceptance criteria","buildSuccess"],["Systems and dependencies","buildDependencies"],["Timing","buildTiming"]]}
+  var API="https://eren-ops.onrender.com";
+  var kinds={
+    look:{ey:"First Look · Free",title:"Request a free First Look",ask:"What would you like us to look at? Add your website if you have one.",line:"What they want looked at",source:"first-look"},
+    diagnose:{ey:"Package 1 · Eren AI Implementation",title:"Discuss an AI Implementation",ask:"What part of the work should AI take on? Add your website if you have one.",line:"Work for AI to take on",source:"diagnose"},
+    build:{ey:"Next project · Existing clients",title:"Discuss your next project",ask:"What should AI take on next?",line:"Change requested",source:"build"}
   };
-  var requested = new URLSearchParams(window.location.search).get("package");
-  var aliases = {implementation:"diagnose", care:"build", next:"build"};
-  if (aliases[requested]) requested = aliases[requested];
-  var packageKey = Object.prototype.hasOwnProperty.call(packages, requested) ? requested : "diagnose";
-  var selected = packages[packageKey];
-  var isFirstLook = new URLSearchParams(window.location.search).get("intent") === "first-look" && !requested;
-  if (isFirstLook) {
-    selected = Object.assign({}, selected, {ey:"First Look · Free", title:"Request a free First Look.",
-      intro:"Share one question about your website or workflow. We’ll arrange a short conversation to establish fit and discuss an initial observation. An AI Implementation is a separate paid engagement.",
-      button:"Request a free First Look"});
-    document.querySelector('label[for="diagnoseProblem"]').innerHTML = 'What would you like us to look at? <span class="req">*</span>';
-    ["diagnoseFlow","diagnoseEvidence","diagnoseOutcome"].forEach(function(id){document.getElementById(id).closest(".f").hidden=true;});
-    selected.fields = [["Business context","about"],["What they want looked at","diagnoseProblem"]];
-    var probStep=document.querySelector('[data-package="diagnose"]');
-    probStep.querySelector(".step-title").textContent="What should we look at?";
-    probStep.querySelector(".step-why").textContent="The question on your mind, in your words. We’ll use it to choose what to look at.";
+  var q=new URLSearchParams(location.search), p=q.get("package");
+  var kind=kinds[{implementation:"diagnose",diagnose:"diagnose",care:"build",next:"build",build:"build"}[p]||"look"];
+  var $=function(id){return document.getElementById(id);}, form=$("intake"), err=$("err"), btn=$("send");
+  $("title").textContent=kind.title; $("message").placeholder=kind.ask; document.title="Eren | "+kind.title;
+  // A question typed on the home page arrives here (same tab, this visit only).
+  try{var c=sessionStorage.getItem("eren-first-look-q");if(c){$("message").value=c;sessionStorage.removeItem("eren-first-look-q");}}catch(_){}
+  function v(id){return $(id).value.trim();}
+  function fail(text,id){
+    err.textContent=text; err.hidden=false;
+    ["you","business","email"].forEach(function(x){$(x).removeAttribute("aria-invalid");$(x).removeAttribute("aria-describedby");});
+    if(id){$(id).setAttribute("aria-invalid","true");$(id).setAttribute("aria-describedby","err");$(id).focus();}
   }
-  var form=document.getElementById("intake"), done=document.getElementById("done");
-  var err=document.getElementById("err"), btn=document.getElementById("sendBtn");
-  function value(id){return document.getElementById(id).value.trim();}
-  document.title="Eren — "+selected.ey;
-  document.getElementById("packageEy").textContent=selected.ey;
-  document.getElementById("packageTitle").textContent=selected.title;
-  document.getElementById("packageIntro").textContent=selected.intro;
-  var sheetPkg=document.getElementById("sheetPkg"); if(sheetPkg) sheetPkg.textContent=selected.ey;
-  btn.textContent=selected.button;
-  document.querySelectorAll("[data-package]").forEach(function(section){
-    var active=section.getAttribute("data-package")===packageKey;
-    section.toggleAttribute("data-off",!active);
-    section.querySelectorAll("[required]").forEach(function(field){ if(!active) field.removeAttribute("required"); });
-  });
-  document.querySelectorAll("[data-package-row]").forEach(function(row){row.hidden=row.getAttribute("data-package-row")!==packageKey;});
-  // First Look is one short page: the question, the business and how to reach you, then send.
-  // The business and problem steps are folded into the contact step and switched off, so the
-  // step-by-step script sees a single step and the send button is right there.
-  if (isFirstLook) {
-    var firstStep=document.querySelector('fieldset[data-step="business"]');
-    var probStepFL=document.querySelector('fieldset[data-step="problem"][data-package="diagnose"]');
-    var contactStep=document.querySelector('fieldset[data-step="contact"]');
-    var contactFields=contactStep.querySelector(".fields");
-    var head=document.createDocumentFragment();
-    [firstStep.querySelector(".step-title"), firstStep.querySelector(".step-why")].forEach(function(el){head.appendChild(el);});
-    contactStep.querySelector(".step-title").remove();
-    contactStep.querySelector(".step-why").remove();
-    contactStep.insertBefore(head, contactStep.firstChild);
-    var ask=document.getElementById("diagnoseProblem").closest(".f");
-    document.getElementById("diagnoseProblem").style.minHeight="110px";
-    var firstContact=contactFields.firstElementChild;
-    [ask, document.getElementById("business").closest(".f"), document.getElementById("website").closest(".f")].forEach(function(el){ contactFields.insertBefore(el, firstContact); });
-    ["about","pref"].forEach(function(id){ document.getElementById(id).closest(".f").hidden=true; });
-    firstStep.setAttribute("data-off",""); probStepFL.setAttribute("data-off","");
-    contactStep.querySelector(".send-row .step-back").hidden=true;
-    var prog=document.querySelector(".flow-progress"); if(prog) prog.style.display="none";
-    // A question typed into the home page's one-line box arrives here (same tab, this visit only).
-    try { var carried=sessionStorage.getItem("eren-first-look-q"); if(carried){ var dp=document.getElementById("diagnoseProblem"); if(!dp.value) dp.value=carried; sessionStorage.removeItem("eren-first-look-q"); } } catch(_) {}
-    // Keep the request preview in the side column (below the form on phones) so the send
-    // button sits right under the fields, and drop the preview rows this form doesn't ask.
-    var slot=contactStep.querySelector(".review-slot"); if(slot) slot.remove();
-    document.querySelectorAll('[data-preview="about"], [data-preview-group="focus"]').forEach(function(dd){ dd.closest(".row").hidden=true; });
-    var prefDd=document.querySelector('[data-preview="pref"]'); if(prefDd) prefDd.hidden=true;
-  }
-  function showError(message, field){
-    if(field && window.ErenFlow) window.ErenFlow.reveal(field);
-    err.textContent=message; err.hidden=false;
-    if(field) document.getElementById(field).focus();
-    else err.scrollIntoView({block:"center",behavior:"smooth"});
-  }
-  function notes(){
-    var lines=["Package requested: "+selected.ey];
-    selected.fields.forEach(function(pair){if(value(pair[1])) lines.push(pair[0]+": "+value(pair[1]));});
-    if(packageKey==="diagnose"){
-      var checked=Array.from(document.querySelectorAll('input[name="focus"]:checked')).map(function(item){return item.value;});
-      if(checked.length) lines.push("Problem areas: "+checked.join(", "));
-    }
-    if(packageKey==="build"){
-      var stage=document.querySelector('input[name="diagnoseStage"]:checked');
-      lines.push("Existing Eren setup: "+(stage ? stage.value : "Not specified"));
-    }
-    if (isFirstLook) lines.push("Offer requested: Free First Look only. No paid Implementation agreed.");
-    if(value("heardFrom")) lines.push("How they heard about Eren (self-reported): "+value("heardFrom"));
-    if(window.ErenLeadSource){var source=window.ErenLeadSource.read();if(source) lines.push("Tagged visit source (not verified identity): "+source.source+"; campaign: "+source.campaign);}
-    return lines.join("\n\n");
-  }
-  form.addEventListener("submit",function(event){
-    event.preventDefault();
-    var required=["business",selected.primary,"you","email"];
-    for(var i=0;i<required.length;i++){
-      if(!value(required[i])){showError("Please complete the required fields before sending.",required[i]);return;}
-    }
-    if(!document.getElementById("email").checkValidity()){
-      showError("Please enter a valid email address.","email");return;
-    }
-    if(value("website") && !document.getElementById("website").checkValidity()){
-      showError("Please enter a full website URL, including https://.","website");return;
-    }
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(!v("you")) return fail("Please add your name.","you");
+    if(!v("business")) return fail("Please add your company name.","business");
+    if(!v("email")||!$("email").checkValidity()) return fail("Please add an email address we can reply to.","email");
     err.hidden=true;
-    var areas=packageKey==="diagnose" ? Array.from(document.querySelectorAll('input[name="focus"]:checked')).map(function(item){return item.value;}) : [];
-    var payload={business_name:value("business"),website:value("website"),contact_name:value("you"),
-      email:value("email"),phone:value("phone"),preferred_contact:value("pref"),
-      focus:[selected.ey].concat(areas).join(", "),notes:notes(),source:"start.html:"+(isFirstLook ? "first-look" : packageKey)};
+    var msg=v("message"), web=(msg.match(/(?:https?:\/\/|www\.)[^\s,<>]+/i)||[""])[0].replace(/[.)]+$/,"").slice(0,500);
+    var notes=["Package requested: "+kind.ey]; if(msg) notes.push(kind.line+": "+msg);
+    if(kind===kinds.look) notes.push("Offer requested: Free First Look only. No paid Implementation agreed.");
+    var src=window.ErenLeadSource&&window.ErenLeadSource.read(); if(src) notes.push("Tagged visit source (not verified identity): "+src.source+"; campaign: "+src.campaign);
     btn.disabled=true; btn.textContent="Sending…";
-    fetch(EREN_API.replace(/\/$/,"")+"/api/leads",{
-      method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
-    }).then(function(response){
-      if(!response.ok) throw new Error("Request failed");
-      return response.json();
-    }).then(function(saved){
-      if(!saved || typeof saved.id!=="number") throw new Error("No lead confirmation");
-      document.getElementById("doneHead").textContent="Thanks, "+value("you").split(" ")[0]+" — your request has been received.";
-      form.style.display="none";done.classList.add("show");if(window.ErenFlow) window.ErenFlow.sent();window.scrollTo({top:0,behavior:"smooth"});var dh=document.getElementById("doneHead");dh.setAttribute("tabindex","-1");dh.focus({preventScroll:true});
+    fetch(API+"/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({business_name:v("business"),website:web,contact_name:v("you"),email:v("email"),phone:"",preferred_contact:"",focus:kind.ey,notes:notes.join("\n\n"),source:"start.html:"+kind.source})})
+    .then(function(r){if(!r.ok) throw 0;return r.json();}).then(function(s){
+      if(!s||typeof s.id!=="number") throw 0;
+      var h=$("title"); h.textContent="Thanks, "+v("you").split(" ")[0]+". We have your request."; form.hidden=true; $("done").hidden=false; h.tabIndex=-1; h.focus(); scrollTo(0,0);
     }).catch(function(){
-      showError("We couldn’t confirm receipt of your request. Please contact ben@erenforbusiness.com or (815) 520-0102 before submitting again.");
-      btn.disabled=false;btn.textContent=selected.button;
+      fail("We couldn’t confirm that this reached us. Please email ben@erenforbusiness.com or call (815) 520-0102.");
+      btn.disabled=false; btn.textContent="Submit";
     });
   });
 })();
 </script>
-<script src="flow.js"></script>
-<script src="eren-polish.js" defer></script>
 <script src="eren-theme.js" defer></script>
 </body></html>
