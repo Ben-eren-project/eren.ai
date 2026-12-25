@@ -1,23 +1,30 @@
-/* Home hero: the lake (24 Dec 2026). The sky holds the words and the water is left clear. */
-.lk-hero{position:relative;isolation:isolate;overflow:hidden;height:100vh;height:100svh;min-height:640px;margin-top:calc(-1*var(--navh,77px));padding:0!important;border:0!important;background:#123250!important;color:#fff;text-align:left}
-.lk-bg{position:absolute;inset:0;z-index:-1;overflow:hidden}.lk-bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 74%}
-.lk-bg:after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 46% 58%,transparent 46%,rgba(5,16,28,.5) 100%),linear-gradient(180deg,rgba(5,18,32,.7),rgba(5,18,32,.2) 24%,transparent 46%,transparent 74%,rgba(9,25,41,.5) 93%,#0b1d30)}
-.lk-copy{position:absolute;left:calc(max(0px,(100vw - 1280px)/2) + clamp(20px,4vw,41px));right:24px;top:clamp(112px,16.5vh,210px);animation:lkin .9s cubic-bezier(.22,1,.36,1) both}
+/* Home hero: the shore (24 Dec 2026). The dark forest holds the words, the lit shore is left clear. Photo: Fabien Martin on Unsplash. */
+.lk-hero{position:relative;isolation:isolate;overflow:hidden;height:100vh;height:100svh;min-height:640px;margin-top:calc(-1*var(--navh,77px));padding:0!important;border:0!important;background:#061a2d!important;color:#fff;text-align:left}
+.lk-bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
+/* the shoreline always sits 72% of the way down, and the picture keeps its dark side under the words */
+.lk-bg img{position:absolute;display:block;max-width:none;--w:max(138vw,218vh);width:var(--w);height:auto;left:0;top:calc(72vh - var(--w)*0.3309)}
+@supports(height:1svh){.lk-bg img{--w:max(138vw,218svh);top:calc(72svh - var(--w)*0.3309)}}
+.lk-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,14,30,.5),rgba(2,14,30,.26) 44%,transparent 64%),linear-gradient(180deg,rgba(2,14,30,.5),transparent 24%,transparent 80%,#04172a)}
+@media(min-width:701px) and (max-width:1200px){.lk-bg img{left:-9vw}}
+/* tall tablets: shoreline lower, trees in view on the right */
+@media(min-width:701px) and (max-aspect-ratio:1/1){.lk-bg img{--w:247vh!important;left:calc(var(--w)*-.316)!important;top:calc(82vh - var(--w)*0.3309)!important}}
+.lk-copy{position:absolute;left:calc(max(0px,(100vw - 1280px)/2) + clamp(20px,4vw,41px));right:24px;top:clamp(112px,16.5vh,210px)}
 .eh-hero.lk-hero h1{font-size:clamp(46px,min(6.7vw,11.6vh),124px)!important;line-height:1!important;margin:0!important;max-width:none;text-align:left;text-shadow:0 2px 44px rgba(5,18,32,.45)}
 .lk-hero .eh-lede{margin:clamp(16px,2.6vh,28px) 0 0;max-width:39em;font-size:clamp(17px,1.2vw,21px);line-height:1.55}.lk-hero .eh-actions{justify-content:flex-start;margin-top:clamp(18px,2.8vh,32px)}.lk-hero .eh-caption{margin-top:12px;font-size:14px}
 .lk-hero .eh-actions a:focus-visible{outline-color:#fff}
-@keyframes lkin{from{opacity:0;transform:translateY(14px)}}
-/* wide screens: cloud tops always sit 61% down, below the words */
-@media(min-width:901px) and (min-aspect-ratio:5/4){.lk-bg img{position:absolute;left:0;width:100%;height:auto;top:calc(100vh*.61 - 60.9vw);top:calc(100svh*.61 - 60.9vw)}}
+/* a blurred copy is on the page from the first paint, and the sharp picture fades in over it. The words never move. */
+.lk-bg img.lk-ph{filter:blur(12px)}.lk-im{transition:opacity .7s ease}.lk-im.wait{opacity:0}
 @media(min-width:901px) and (max-height:800px){.lk-hero .eh-caption{display:none}}
 /* the bar over the picture, until the page scrolls */
 html body.page-index nav:not(.scrolled){background:transparent!important;border-color:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 html body.page-index nav:not(.scrolled) :is(.nav-links>a,.nav-dd-link,.brand,.theme-toggle,.nav-menu){color:#fff!important;-webkit-text-fill-color:#fff}html body.page-index nav:not(.scrolled) .nav-links a.on:after{background:#fff!important}html body.page-index nav:not(.scrolled) :is(.theme-toggle,.nav-menu){border-color:rgba(255,255,255,.45)!important;background:transparent!important}
-html body.page-index nav:not(.scrolled) .nav-links.collapsible.open>a{color:#17181c!important;-webkit-text-fill-color:currentColor}
-html:not([data-theme="light"]) body.page-index nav:not(.scrolled) .nav-links.collapsible.open>a{color:#eef6f7!important}
+html body.page-index nav:not(.scrolled) .nav-links.collapsible.open :is(a,.nav-dd-link){color:#17181c!important;-webkit-text-fill-color:currentColor}
 html body.page-index nav:not(.scrolled) .hawk{background-image:url(img/brand/eren-hawk-dark.png)}
 /* the working example sits under the picture in its own band */
-.eh-band{background:linear-gradient(180deg,#0b1d30,#102a43);padding:clamp(48px,6vw,88px) 24px 0}.eh-band .eh-shell{max-width:1280px;margin:auto}
-@media(max-width:900px){.lk-hero{min-height:660px}.lk-bg img{object-position:58% 100%}.lk-copy{left:18px;right:18px;top:112px}.eh-hero.lk-hero h1{font-size:clamp(38px,11.6vw,84px)!important}.eh-hero.lk-hero h1 br{display:inline}.lk-hero .eh-actions{flex-direction:row;flex-wrap:wrap;gap:4px 22px}.eh-band{padding:36px 16px 0}}
-@media(min-width:600px) and (max-width:900px){.lk-bg img{object-position:58% 60%}.lk-copy{top:140px}}
-@media(prefers-reduced-motion:reduce){.lk-copy{animation:none}}
+.eh-band{background:linear-gradient(180deg,#04172a,#0d2438);padding:clamp(48px,6vw,88px) 24px 0}.eh-band .eh-shell{max-width:1280px;margin:auto}
+@media(max-width:900px){.lk-hero{min-height:660px}.lk-copy{left:18px;right:18px;top:112px}.eh-hero.lk-hero h1{font-size:clamp(38px,11.6vw,84px)!important}.eh-hero.lk-hero h1 br{display:inline}.lk-hero .eh-actions{flex-direction:row;flex-wrap:wrap;gap:4px 22px}.eh-band{padding:36px 16px 0}}
+@media(max-width:700px){.lk-bg img{inset:0;width:100%;height:100%;top:0;object-fit:cover;object-position:50% 100%}.lk-bg:after{background:linear-gradient(180deg,rgba(2,14,30,.45),rgba(2,14,30,.5) 56%,transparent 68%,transparent 86%,#04172a)}}
+@media(max-width:700px) and (max-height:740px){.lk-hero .eh-caption{display:none}.lk-bg:after{background:linear-gradient(180deg,rgba(2,14,30,.5),rgba(2,14,30,.68) 74%,transparent 84%,#04172a)}}
+@media(min-width:600px) and (max-width:900px){.lk-copy{top:140px}}
+@media(prefers-reduced-motion:reduce){.lk-im{transition:none}}
+:root{--navh:77px}@media(max-width:900px){:root{--navh:115px}}@media(max-width:760px) and (scripting:enabled){:root{--navh:65px}}
