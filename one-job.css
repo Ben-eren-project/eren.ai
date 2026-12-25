@@ -1,4 +1,4 @@
-/* Home: one fictional job followed through a website, an inbox and a schedule (25 Dec 2026). Matches the Sundvall demo: if its records change, change this too.
+/* .dv = the deliverables on How Eren operates. .oj = home: one fictional job followed through a website, an inbox and a schedule (25 Dec 2026). Matches the Sundvall demo: if its records change, change this too.
    Rules start with html:not(#_) and use !important because older theme files force their own text colors. */
 @keyframes oj-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 html:not(#_) .oj-head{display:grid!important;grid-template-columns:7fr 5fr!important;gap:64px!important;align-items:end!important}
@@ -9,19 +9,19 @@ html:not(#_) .oj :where(p,ul,ol,dl,dd,dt,h3){margin:0!important;padding:0!import
 html:not(#_) .oj :where(li){margin:0!important;background:none!important}
 html:not(#_) .oj li::before,html:not(#_) .oj li::marker{content:none!important}
 html:not(#_) .oj :where(small){display:block!important;font-weight:400!important}
-html:not(#_) .oj-tabs{display:none!important;grid-template-columns:repeat(3,1fr)!important;gap:24px!important}
+html:not(#_) .oj-tabs{display:none!important;grid-template-columns:repeat(3,1fr)!important;gap:10px!important;margin-bottom:10px!important}
 html:not(#_) .oj.on .oj-tabs{display:grid!important}
-html:not(#_) .oj-tabs button{display:flex!important;gap:16px!important;align-items:flex-start!important;text-align:left!important;background:none!important;border:0!important;border-top:2px solid #b9cbdc!important;border-radius:0!important;padding:18px 0 26px!important;font-family:inherit!important;cursor:pointer!important;user-select:none!important;-webkit-user-select:none!important;transition:border-color .2s!important}
-html:not(#_) .oj-tabs button:hover{border-top-color:#17568f!important}
-html:not(#_) .oj-tabs i{font-style:normal!important;width:30px!important;height:30px!important;flex:none!important;border-radius:50%!important;display:grid!important;place-items:center!important;border:1px solid #8aa3ba!important;font-size:13px!important;font-weight:600!important;color:#45525f!important;transition:background .2s,color .2s!important}
-html:not(#_) .oj-tabs small{font-size:13px!important;line-height:18px!important;color:#45525f!important}
-html:not(#_) .oj-tabs b{display:block!important;font-size:17px!important;line-height:1.35!important;font-weight:500!important;color:#45525f!important;margin-top:2px!important}
-html:not(#_) .oj-tabs [aria-selected=true]{border-top-color:#0a2240!important}
-html:not(#_) .oj-tabs [aria-selected=true] i{background:#0a2240!important;border-color:#0a2240!important;color:#fff!important}
-html:not(#_) .oj-tabs [aria-selected=true] b{color:#0a2240!important;font-weight:600!important}
+html:not(#_) .oj-tabs button{display:flex!important;gap:16px!important;align-items:center!important;text-align:left!important;background:#fff!important;border:1px solid #d5dee8!important;border-radius:5px!important;padding:15px 20px!important;min-height:66px!important;font-family:inherit!important;cursor:pointer!important;user-select:none!important;-webkit-user-select:none!important;transition:border-color .15s,background .15s!important}
+html:not(#_) .oj-tabs button:hover{border-color:#8aa3ba!important}
+html:not(#_) .oj-tabs i{width:21px!important;height:21px!important;flex:none!important;color:#17568f!important}
+html:not(#_) .oj-tabs svg{display:block!important;width:100%!important;height:100%!important}
+html:not(#_) .oj-tabs b{display:block!important;font-size:15px!important;line-height:1.3!important;font-weight:600!important;color:#10233a!important}
+html:not(#_) .oj-tabs small{font-size:13.5px!important;line-height:1.35!important;color:#45525f!important;margin-top:2px!important}
+html:not(#_) .oj-tabs [aria-selected=true]{background:#dbe8f4!important;border-color:#143559!important}
+html:not(#_) .oj-tabs [aria-selected=true] small{color:#10233a!important}
 html:not(#_) .oj-panel+.oj-panel{margin-top:56px!important}
 html:not(#_) .oj.on .oj-panel+.oj-panel{margin-top:0!important}
-html:not(#_) .oj-stage{border-radius:16px!important;padding:40px!important;background:#0f3157 url(img/hero/horizon-1400.webp) 60% 78%/cover!important}
+html:not(#_) .oj-stage{border-radius:5px!important;padding:40px!important;background:#0f3157 url(img/hero/horizon-1400.webp) 60% 78%/cover!important}
 html:not(#_) .oj-win{background:#fff!important;border-radius:10px!important;overflow:hidden!important;box-shadow:0 30px 60px -20px rgba(4,16,32,.55)!important;height:556px!important;font-size:14px!important;line-height:1.5!important}
 html:not(#_) .oj-logo{display:inline-flex!important;align-items:center!important;gap:8px!important;font-weight:600!important;font-size:16px!important}
 html:not(#_) .oj-logo svg{width:22px!important;height:15px!important}
@@ -130,15 +130,57 @@ html:not(#_) .oj-done ol{counter-reset:o!important}
 html:not(#_) .oj-done li{counter-increment:o!important;display:flex!important;gap:12px!important;font-size:13.5px!important;line-height:1.45!important;color:#17191b!important;padding:10px 0!important;border-bottom:1px solid #e4e3de!important}
 html:not(#_) .oj-done li::before{content:counter(o)!important;color:#5b5f63!important;flex:none!important;width:8px!important}
 html:not(#_) .oj-done .oj-m{margin-top:14px!important}
-html:not(#_) .oj-cap{display:grid!important;grid-template-columns:5fr 5fr 4fr!important;gap:8px 48px!important;padding:36px 0 0!important}
+html:not(#_) .oj-cap{display:grid!important;grid-template-columns:5fr 5fr 4fr!important;gap:8px 48px!important;padding:34px 40px 36px!important;margin-top:10px!important;background:#fff!important;border:1px solid #d5dee8!important;border-radius:5px!important}
 html:not(#_) .oj-cap h3{font:400 28px/1.2 Georgia,"Times New Roman",serif!important;letter-spacing:-.025em!important;color:#0a2240!important;margin:0!important;text-wrap:balance!important}
 html:not(#_) .oj-cap p{font-size:16px!important;line-height:1.65!important;color:#45525f!important}
 html:not(#_) .oj-cap ul{grid-column:3!important;grid-row:1/3!important}
-html:not(#_) .oj-cap li{font-size:15px!important;line-height:1.45!important;color:#10233a!important;padding:10px 0!important;border-top:1px solid #b9cbdc!important}
+html:not(#_) .oj-cap li{font-size:15px!important;line-height:1.45!important;color:#10233a!important;padding:10px 0!important;border-top:1px solid #dfe5ea!important}
 html:not(#_) .oj-cap li:first-child{border-top:0!important;padding-top:2px!important}
 html:not(#_) .oj-cap a{grid-column:2!important;justify-self:start!important;margin-top:10px!important;font-size:15px!important;font-weight:600!important;color:#17568f!important;text-decoration:underline!important;text-underline-offset:5px!important;text-decoration-thickness:1px!important}
-html:not(#_) .oj figcaption{margin:36px 0 0!important;padding:18px 0 0!important;border-top:1px solid #b9cbdc!important;font-size:13px!important;line-height:1.6!important;color:#45525f!important;background:none!important}
-html:not(#_) .oj-end{margin:26px 0 0!important;font-size:17px!important;line-height:1.65!important;color:#10233a!important;max-width:none!important;text-wrap:balance!important}
+html:not(#_) .oj figcaption{margin:22px 0 0!important;padding:0!important;border:0!important;font-size:13px!important;line-height:1.6!important;color:#45525f!important;background:none!important}
+html:not(#_) .oj-end{margin:18px 0 0!important;font-size:17px!important;line-height:1.65!important;color:#10233a!important;max-width:none!important;text-wrap:balance!important}
+html:not(#_) .dv{align-items:start!important}
+html:not(#_) .tl-list .callout{text-wrap:balance!important}
+html:not(#_) .dv .tab{user-select:none!important;-webkit-user-select:none!important}
+html:not(#_) .dv .tab .tr{font-size:13.5px!important;font-weight:400!important;color:#45525f!important}
+html:not(#_) .dv .panel{min-height:474px!important;padding:32px 36px 34px!important}
+html:not(#_) .dv .panel h3{font-size:24px!important;line-height:1.25!important;color:#10233a!important;margin:0!important}
+html:not(#_) .dv-say{font-size:16px!important;line-height:1.6!important;color:#45525f!important;margin:10px 0 0!important;max-width:62ch!important;text-wrap:balance!important}
+html:not(#_) .dv-doc{margin-top:24px!important;color:#10233a!important}
+html:not(#_) .dv-doc h4{font-size:14px!important;line-height:1.4!important;font-weight:600!important;color:#10233a!important;margin:0 0 6px!important;letter-spacing:0!important}
+html:not(#_) .dv table{width:100%!important;border-collapse:collapse!important;font-size:14.5px!important;line-height:1.4!important}
+html:not(#_) .dv thead th{font-size:13px!important;font-weight:500!important;color:#566270!important;text-align:left!important;padding:0 16px 9px 0!important;border-bottom:1px solid #b9c5d0!important}
+html:not(#_) .dv tbody th{font-weight:500!important;color:#10233a!important;text-align:left!important;padding:10px 16px 10px 0!important;border-bottom:1px solid #e1e6ea!important;width:36%!important}
+html:not(#_) .dv tbody td{color:#45525f!important;padding:10px 16px 10px 0!important;border-bottom:1px solid #e1e6ea!important}
+html:not(#_) .dv tr>:last-child{padding-right:0!important}
+html:not(#_) .dv tbody tr:last-child>*{border-bottom:0!important;padding-bottom:0!important}
+html:not(#_) .dv em{font-style:normal!important;display:inline-flex!important;align-items:baseline!important;gap:9px!important;font-weight:500!important;color:#10233a!important}
+html:not(#_) .dv em::before{content:""!important;width:9px!important;height:9px!important;border-radius:50%!important;flex:none!important;border:2px solid #17568f!important}
+html:not(#_) .dv .ai::before{background:#17568f!important}
+html:not(#_) .dv .mix::before{background:linear-gradient(90deg,#17568f 50%,#fff 50%)!important}
+html:not(#_) .dv .ppl::before{border-color:#8a98a8!important}
+html:not(#_) .dv .ok::before,html:not(#_) .dv .fix::before{content:"✓"!important;width:auto!important;height:auto!important;border:0!important;color:#1d7048!important;font-weight:700!important}
+html:not(#_) .dv .fix::before{color:#8c5300!important}
+html:not(#_) .dv .two{display:grid!important;grid-template-columns:1fr 1fr!important;gap:28px 40px!important}
+html:not(#_) .dv .rule{margin-top:24px!important;padding-top:22px!important;border-top:1px solid #dfe5ea!important}
+html:not(#_) .dv-doc ul{list-style:none!important;margin:0!important;padding:0!important}
+html:not(#_) .dv-doc li{position:relative!important;font-size:15px!important;line-height:1.45!important;color:#45525f!important;padding:9px 0 9px 26px!important;border-top:1px solid #e1e6ea!important}
+html:not(#_) .dv-doc li:first-child{border-top:0!important}
+html:not(#_) .dv-doc li::before{position:absolute!important;left:0!important;top:9px!important;font-weight:700!important;content:"✓"!important;color:#17568f!important;background:none!important;width:auto!important;height:auto!important}
+html:not(#_) .dv .no li::before{content:"×"!important;color:#6b7684!important}
+html:not(#_) .dv .wait li::before{content:""!important;left:1px!important;top:14px!important;width:9px!important;height:9px!important;border-radius:50%!important;border:2px solid #8c5300!important}
+html:not(#_) .dv .chips{display:flex!important;flex-wrap:wrap!important;gap:8px!important;padding-top:4px!important}
+html:not(#_) .dv .chips li{border:1px solid #c9d5e0!important;border-radius:99px!important;padding:7px 14px!important;font-size:14px!important;line-height:1.3!important;color:#10233a!important;background:#f6f8fa!important}
+html:not(#_) .dv .chips li::before{content:none!important}
+html:not(#_) .dv .pay{display:grid!important;grid-template-columns:1fr 1fr!important;gap:40px!important;margin:26px 0 0!important;padding:20px 0 0!important;border-top:1px solid #b9c5d0!important}
+html:not(#_) .dv .pay dt{font-size:14px!important;font-weight:600!important;color:#10233a!important;letter-spacing:0!important;text-transform:none!important;padding:0!important;margin:0!important}
+html:not(#_) .dv .pay dd{font-size:15px!important;line-height:1.5!important;color:#45525f!important;margin:4px 0 0!important}
+html:not(#_) .dv .four{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0 40px!important}
+html:not(#_) .dv .four div{padding:20px 0 22px!important;border-top:1px solid #dfe5ea!important}
+html:not(#_) .dv .four h4{font-size:16px!important}
+html:not(#_) .dv .four p{font-size:15px!important;line-height:1.55!important;color:#45525f!important;margin:0!important}
+html:not(#_) .dv-end{margin:24px 0 0!important;font-size:15px!important;line-height:1.6!important;color:#45525f!important}
+html:not(#_) .dv-end a{color:#17568f!important;font-weight:600!important;text-decoration:underline!important;text-underline-offset:4px!important}
 html:not(#_) .oj.on .oj-panel:not([hidden]) .oj-win,html:not(#_) .oj.on .oj-panel:not([hidden]) .oj-cap{animation:oj-in .3s cubic-bezier(.22,1,.36,1)}
 @media(max-width:1100px){
 html:not(#_) .oj-win{height:auto!important;min-height:556px!important}
@@ -150,18 +192,15 @@ html:not(#_) .oj-bar>span:nth-child(4),html:not(#_) .oj-bar>span:nth-child(6){di
 html:not(#_) .oj-sch{grid-template-columns:1fr 216px!important}
 html:not(#_) .oj-grid{grid-template-columns:98px repeat(5,1fr)!important}
 html:not(#_) .oj-line{font-size:42px!important}
-html:not(#_) .oj-cap{gap:8px 32px!important}
+html:not(#_) .oj-cap{gap:8px 32px!important;padding:28px!important}
 }
 @media(max-width:900px){
 html:not(#_) .oj-head{grid-template-columns:1fr!important;gap:18px!important}
 html:not(#_) .oj{margin-top:36px!important}
-html:not(#_) .oj-stage{padding:16px!important;border-radius:12px!important}
+html:not(#_) .oj-stage{padding:16px!important}
 html:not(#_) .oj-win,html:not(#_) .oj-web,html:not(#_) .oj-app{min-height:0!important}
 html:not(#_) .oj-grid .c0 small,html:not(#_) .oj-grid .d small{display:none!important}
-html:not(#_) .oj-tabs{gap:12px!important}
-html:not(#_) .oj-tabs button{gap:0!important;padding:14px 0 20px!important}
-html:not(#_) .oj-tabs i{display:none!important}
-html:not(#_) .oj-tabs b{font-size:15px!important}
+html:not(#_) .oj-tabs button{padding:13px 14px!important;gap:12px!important}
 html:not(#_) .oj-photo{min-height:230px!important}
 html:not(#_) .oj-web{grid-template-columns:1fr!important}
 html:not(#_) .oj-line{font-size:38px!important;left:22px!important;bottom:20px!important}
@@ -175,14 +214,15 @@ html:not(#_) .oj-grid{margin:18px 18px 0!important;grid-template-rows:56px repea
 html:not(#_) .oj-done{padding:20px 18px 22px!important}
 html:not(#_) .oj-done ol{columns:2!important;column-gap:24px!important}
 html:not(#_) .oj-done li{break-inside:avoid!important}
-html:not(#_) .oj-cap{grid-template-columns:1fr!important;gap:14px!important;padding-top:26px!important}
+html:not(#_) .oj-cap{grid-template-columns:1fr!important;gap:14px!important;padding:26px 24px 28px!important}
 html:not(#_) .oj-cap ul,html:not(#_) .oj-cap a{grid-column:1!important;grid-row:auto!important}
-html:not(#_) .oj-cap li:first-child{padding-top:10px!important;border-top:1px solid #b9cbdc!important}
+html:not(#_) .oj-cap li:first-child{padding-top:10px!important;border-top:1px solid #dfe5ea!important}
 }
 @media(max-width:620px){
-html:not(#_) .oj-stage{padding:10px!important;margin-inline:-6px!important}
-html:not(#_) .oj-tabs b{font-size:14px!important;line-height:1.3!important;font-weight:500!important}
-html:not(#_) .oj-tabs small{display:none!important}
+html:not(#_) .oj-stage{padding:10px!important}
+html:not(#_) .oj.on .oj-tabs{grid-template-columns:1fr!important;gap:8px!important}
+html:not(#_) .oj-tabs button{min-height:0!important}
+html:not(#_) .oj-cap{padding:22px 18px 24px!important}
 html:not(#_) .oj-nav span:not(.oj-logo){display:none!important}
 html:not(#_) .oj-bar{padding:0 14px!important;gap:2px!important}
 html:not(#_) .oj-bar .oj-logo{margin-right:6px!important;font-size:15px!important}
@@ -220,6 +260,26 @@ html:not(#_) .oj-grid{grid-template-rows:72px repeat(3,72px) 172px!important;gri
 html:not(#_) .oj-grid .e small{display:none!important}
 html:not(#_) .oj-bar em{margin-left:1px!important}
 html:not(#_) .oj-bar>span{padding:6px 4px!important;white-space:nowrap!important}
+}
+@media(max-width:820px){
+html:not(#_) .dv .panel{min-height:0!important}
+html:not(#_) .dv .tablist{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:8px!important}
+html:not(#_) .dv .tab{grid-column:span 2!important;width:auto!important;flex:none!important}
+html:not(#_) .dv .tab:nth-child(n+4){grid-column:span 3!important}
+}
+@media(max-width:620px){
+html:not(#_) .dv .tablist{grid-template-columns:1fr!important}
+html:not(#_) .dv .tab,html:not(#_) .dv .tab:nth-child(n+4){grid-column:1!important}
+html:not(#_) .dv .panel{padding:24px 18px!important}
+html:not(#_) .dv .two,html:not(#_) .dv .four{grid-template-columns:1fr!important;gap:20px!important}
+html:not(#_) .dv .four{gap:0!important}
+html:not(#_) .dv .four div{padding:16px 0!important}
+html:not(#_) .dv .pay{grid-template-columns:1fr!important;gap:16px!important}
+html:not(#_) .dv thead{display:none!important}
+html:not(#_) .dv tbody tr{display:block!important;padding:12px 0!important;border-bottom:1px solid #e1e6ea!important}
+html:not(#_) .dv tbody tr:last-child{border-bottom:0!important;padding-bottom:0!important}
+html:not(#_) .dv tbody tr>*{display:block!important;width:auto!important;padding:0!important;border:0!important}
+html:not(#_) .dv tbody td{margin-top:3px!important}
 }
 html:not(#_) .oj.on .oj-panel[hidden]{display:none!important}
 html:not(#_) .oj :is(button,a):focus-visible{outline:3px solid #4f8fc9!important;outline-offset:3px!important}
