@@ -3,7 +3,7 @@
 @font-face{font-family:Sans;src:url(fonts/isans.woff);font-weight:400 700;font-display:block}
 :root{--stone:#ece7dd;--paper:#f6f3ec;--ink:#1c1b18;--soft:#5b574e;--line:#cfc8ba;--navy:#1a242c;--mist:#aeb9bf;--falu:#8b3024;--pad:clamp(20px,3vw,44px);--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}body{font:400 17px/1.55 Sans,Arial,sans-serif;color:var(--ink);background:var(--stone);-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;padding:0}a{color:inherit;text-decoration:none}ul,ol{list-style:none;padding:0}
+img{display:block;max-width:100%}:where(img[width]){height:auto}button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;padding:0}a{color:inherit;text-decoration:none}ul,ol{list-style:none;padding:0}
 :focus-visible{outline:2px solid var(--falu);outline-offset:4px}.dark :focus-visible,.dark:focus-visible{outline-color:#fff}
 h2[tabindex]{outline:none}.skip{position:absolute;left:-999px;z-index:99;background:#fff;padding:10px 16px}.skip:focus{left:12px;top:12px}
 h1,h2,h3,.serif{font-family:Caslon,Georgia,serif;font-weight:400;letter-spacing:-.018em}
@@ -80,3 +80,17 @@ footer .g{grid-template-columns:1fr 1fr}footer .g>div:first-child{grid-column:1/
 
 
 .note a{color:#fff;text-decoration:underline;text-underline-offset:3px;margin-left:8px;white-space:nowrap}.see{margin-top:20px}
+
+/* Media and spacing (Ben, Dec 25): photos support the words. One gap between sections, nothing in the page taller than --mh, words beside photos instead of above them. Change it here. */
+:root{--gap:clamp(64px,7vw,112px);--mh:min(56vh,500px)}
+@media(min-width:901px){
+.intro{padding:var(--gap) var(--pad);grid-template-columns:minmax(0,5fr) minmax(0,4.6fr) minmax(0,2.6fr);column-gap:clamp(20px,2vw,32px);align-items:end}.intro .say{grid-column:1;align-self:center;padding-right:clamp(10px,3vw,60px);font-size:clamp(30px,2.75vw,46px);line-height:1.14}
+.intro figure{margin-top:0}.intro .a{grid-column:2}.intro .b{grid-column:3}.intro figure img,.intro .a img,.intro .b img{aspect-ratio:auto;height:clamp(300px,27vw,440px)}
+.sv .r{margin:clamp(72px,11vh,110px) var(--pad) clamp(72px,11vh,110px) 0}.sv li button{font-size:clamp(32px,3.2vw,52px)}
+.mt,.wk{padding-block:var(--gap)}.mt header{margin-bottom:36px}.wk header{padding-bottom:36px}.pan{height:var(--mh)}
+.st .top{grid-template-columns:1fr 1fr;align-items:center}.st .c{padding:var(--gap) var(--pad);gap:36px}.st .im{min-height:0;height:var(--mh);margin:clamp(40px,4vw,64px) var(--pad) clamp(40px,4vw,64px) 0}
+.tr img{height:min(400px,50vh)}.tr .x{width:min(680px,60vw)}.tr .y{width:min(330px,40vw)}.tr .z{width:min(500px,50vw)}
+.cr{grid-template-columns:1fr 1.35fr;align-items:center;padding:var(--gap) var(--pad);gap:clamp(32px,5vw,80px)}.cr .im{min-height:0;height:min(64vh,580px)}.cr .c{padding:0}.cr ol{margin-top:32px}
+.cl{min-height:min(70vh,640px)}
+}
+@media(max-width:900px){.intro{padding-block:72px 64px}.intro figure{margin-top:36px}.mt,.wk{padding-block:72px}.st .im,.cr .im{min-height:0;height:min(76vw,420px)}.tr img{height:min(320px,44vh)}.cl{min-height:min(66vh,560px)}.cl h2{font-size:clamp(42px,12vw,96px)}}
