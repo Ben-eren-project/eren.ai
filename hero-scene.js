@@ -45,9 +45,9 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var LANES = {
-    w: { z: -2.1, name: 'Website', c: '#a8d1f1' },
+    w: { z: -2.1, name: 'Website', c: '#a9cdec' },
     f: { z: 0, name: 'Workflow', c: '#9fe0c0' },
-    t: { z: 2.1, name: 'Tools & AI', c: '#c9b6f2' }
+    t: { z: 2.1, name: 'Tools & AI', c: '#a9cdec' }
   };
   var DAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI'];
 
@@ -240,11 +240,11 @@
     var gx0 = -4.4, gx1 = 4.4, gz0 = -4.2, gz1 = 5.4, s = 0.45, x, z;
     for (x = gx0; x <= gx1 + 1e-6; x += s) {
       var a = proj(x, 0, gz0), b = proj(x, 0, gz1);
-      line(a, b, 'rgba(196,215,235,' + (0.085 * fade(x, 0)).toFixed(3) + ')');
+      line(a, b, 'rgba(169,205,236,' + (0.085 * fade(x, 0)).toFixed(3) + ')');
     }
     for (z = gz0; z <= gz1 + 1e-6; z += s) {
       var c = proj(gx0, 0, z), d = proj(gx1, 0, z);
-      line(c, d, 'rgba(196,215,235,' + (0.085 * fade(0, z)).toFixed(3) + ')');
+      line(c, d, 'rgba(169,205,236,' + (0.085 * fade(0, z)).toFixed(3) + ')');
     }
     // lanes
     var laneBoxes = [];
@@ -263,9 +263,9 @@
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     for (var dd = 0; dd < 5; dd++) {
       var t0 = proj(tx(dd), 0, LANES.t.z + 0.55), t1 = proj(tx(dd), 0, LANES.w.z - 0.6);
-      line(t0, t1, 'rgba(196,215,235,0.10)');
+      line(t0, t1, 'rgba(169,205,236,0.10)');
       var lab = proj(tx(dd + 0.5), 0, LANES.w.z - 0.85);
-      ctx.fillStyle = 'rgba(196,215,235,0.5)'; ctx.font = '600 10px ui-monospace,SFMono-Regular,Consolas,monospace';
+      ctx.fillStyle = 'rgba(169,205,236,0.5)'; ctx.font = '600 10px ui-monospace,SFMono-Regular,Consolas,monospace';
       ctx.fillText(DAYS[dd], lab[0], lab[1]);
     }
     // events: stems and nodes
@@ -298,16 +298,16 @@
     var xn = tx(now), z0 = LANES.w.z - 0.8, z1 = LANES.t.z + 0.8, yh = 1.45;
     var A = proj(xn, 0, z0), B = proj(xn, 0, z1), C = proj(xn, yh, z1), D = proj(xn, yh, z0);
     if (reading) {
-    ctx.fillStyle = 'rgba(168,209,241,0.045)';
+    ctx.fillStyle = 'rgba(169,205,236,0.045)';
     ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.lineTo(C[0], C[1]); ctx.lineTo(D[0], D[1]); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = 'rgba(238,241,246,0.75)'; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.strokeStyle = 'rgba(239,244,249,0.75)'; ctx.lineWidth = 1.2; ctx.stroke();
     // give the frame depth: a second face a little behind, joined at the corners
     var xb = tx(Math.max(0, now - 0.32));
     if (now > 0.05) {
       var Ab = proj(xb, 0, z0), Bb = proj(xb, 0, z1), Cb = proj(xb, yh, z1), Db = proj(xb, yh, z0);
-      ctx.strokeStyle = 'rgba(196,215,235,0.22)'; ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(169,205,236,0.22)'; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(Ab[0], Ab[1]); ctx.lineTo(Bb[0], Bb[1]); ctx.lineTo(Cb[0], Cb[1]); ctx.lineTo(Db[0], Db[1]); ctx.closePath(); ctx.stroke();
-      line(Ab, A, 'rgba(196,215,235,0.3)'); line(Bb, B, 'rgba(196,215,235,0.3)'); line(Cb, C, 'rgba(196,215,235,0.3)'); line(Db, D, 'rgba(196,215,235,0.3)');
+      line(Ab, A, 'rgba(169,205,236,0.3)'); line(Bb, B, 'rgba(169,205,236,0.3)'); line(Cb, C, 'rgba(169,205,236,0.3)'); line(Db, D, 'rgba(169,205,236,0.3)');
     }
     }
     // chips follow their nodes, nudged apart so labels never sit on each other
@@ -328,7 +328,7 @@
         boxes.push([left, top, cw, ch]);
         if (Math.abs(top + ch / 2 - p[1]) > 4) { // leader from the node to the moved label
           var ax = left > p[0] ? left : left + cw;
-          line([p[0], p[1]], [ax, top + ch / 2], 'rgba(196,215,235,0.28)');
+          line([p[0], p[1]], [ax, top + ch / 2], 'rgba(169,205,236,0.28)');
         }
       }
       c._pos = [left, top];

@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:ital,wght@1,400&display=swap">
 <style>
   :root{
-    --bg:#080D18;--bg-2:#0B1526;--panel:#101E3A;--panel-2:#0D1830;
-    --ink:#EDF2FB;--sub:#AAB7D0;--muted:#7A87A4;--faint:#59668A;
-    --navy:#1B3A6B;--blue:#3F7BD6;--azure:#57A2E8;
+    --bg:#0a2240;--bg-2:#0e2a4b;--panel:#0e2a4b;--panel-2:#0e2a4b;
+    --ink:#eff4f9;--sub:#c3d0dc;--muted:#8a98a8;--faint:#45525f;
+    --navy:#1b4670;--blue:#4f8fc9;--azure:#4f8fc9;
     --line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.14);
-    --grad:linear-gradient(120deg,#57a2e8 0%,#2f62b8 45%,#122a52 100%);
+    --grad:linear-gradient(120deg,#4f8fc9 0%,#17568f 45%,#143559 100%);
     color-scheme:dark;
   }
   *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -20,14 +20,14 @@
   .shell{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
   .grad-text{background:var(--grad);background-size:200% 200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:drift 14s ease-in-out infinite}
   @keyframes drift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-  .btn{font-family:inherit;font-weight:700;font-size:14px;color:#fff;border:none;cursor:pointer;border-radius:11px;padding:13px 22px;display:inline-block;background:var(--grad);background-size:220% 220%;animation:drift 14s ease-in-out infinite;box-shadow:0 12px 30px -12px rgba(63,123,214,.6);transition:filter .15s}
+  .btn{font-family:inherit;font-weight:700;font-size:14px;color:#ffffff;border:none;cursor:pointer;border-radius:11px;padding:13px 22px;display:inline-block;background:var(--grad);background-size:220% 220%;animation:drift 14s ease-in-out infinite;box-shadow:0 12px 30px -12px rgba(79,143,201,.6);transition:filter .15s}
   .btn:hover{filter:brightness(1.09)} .btn.sm{padding:10px 18px}
-  .btn.ghost{background:transparent;border:1px solid var(--line-2);box-shadow:none;color:var(--ink);animation:none}.btn.ghost:hover{border-color:var(--azure);background:rgba(87,162,232,.08)}
+  .btn.ghost{background:transparent;border:1px solid var(--line-2);box-shadow:none;color:var(--ink);animation:none}.btn.ghost:hover{border-color:var(--azure);background:rgba(79,143,201,.08)}
   :focus-visible{outline:2px solid var(--azure);outline-offset:3px;border-radius:6px}
   .ic,.ti{display:inline-flex;align-items:center;justify-content:center;flex:none}
   .ic svg,.ti svg{width:100%;height:100%;display:block}
 
-  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(8,13,24,.72);border-bottom:1px solid var(--line)}
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(10,34,64,.72);border-bottom:1px solid var(--line)}
   .nav-in{max-width:1160px;margin:0 auto;padding:14px clamp(20px,4vw,40px);display:flex;align-items:center;justify-content:space-between}
   .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.03em}.brand .mark{width:26px;height:26px;flex:none}
   .nav-links{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:600;color:var(--sub)}.nav-links a:hover{color:var(--ink)}.nav-links a.on{color:var(--ink)}
@@ -41,14 +41,14 @@
 
   /* opening */
   .lead{padding:clamp(56px,8vw,104px) 0 clamp(44px,6vw,72px);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
-  .lead::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(87,162,232,.5),transparent)}
+  .lead::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(79,143,201,.5),transparent)}
   .lead-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:clamp(30px,5vw,64px);align-items:start}
   .lead h1{font-size:clamp(34px,5.2vw,60px);font-weight:800;letter-spacing:-.04em;line-height:1.04;margin:16px 0 0;text-wrap:balance}
   .lead p.big{font-size:clamp(17px,1.9vw,20px);color:var(--sub);margin:22px 0 0;max-width:52ch}
   .lead .cta-row{margin-top:30px;display:flex;gap:13px;flex-wrap:wrap;align-items:center}
   .lead .note{font-size:13px;color:var(--muted)}
-  .principle{border:1px solid var(--line-2);border-radius:18px;padding:26px 24px;background:linear-gradient(165deg,#101f3d,#0b1526)}
-  .principle .k{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#bcd4f5}
+  .principle{border:1px solid var(--line-2);border-radius:18px;padding:26px 24px;background:linear-gradient(165deg,#0e2a4b,#0e2a4b)}
+  .principle .k{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#a9cdec}
   .principle b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.3;margin:12px 0 10px}
   .principle span{font-size:14.5px;color:var(--sub);line-height:1.55}
   @media(max-width:860px){.lead-grid{grid-template-columns:1fr;gap:28px}}
@@ -69,8 +69,8 @@
   .stage .ic{width:26px;height:26px;color:var(--azure);margin:12px 0 10px}
   .stage h4{font-size:15px;font-weight:700;letter-spacing:-.01em;margin:0 0 6px}
   .stage p{font-size:12.5px;color:var(--sub);margin:0;line-height:1.5}
-  .stage.gov{border-color:rgba(87,162,232,.5);background:linear-gradient(165deg,#12244a,#0b1526)}
-  .stage.gate{border-style:dashed;border-color:rgba(87,162,232,.55)}
+  .stage.gov{border-color:rgba(79,143,201,.5);background:linear-gradient(165deg,#143559,#0e2a4b)}
+  .stage.gate{border-style:dashed;border-color:rgba(79,143,201,.55)}
   .stage.you{background:transparent}
   .stage .who{margin-top:10px;font-size:11px;font-weight:700;color:var(--azure);display:inline-flex;align-items:center;gap:6px}
   .stage .who svg{width:13px;height:13px}
@@ -79,7 +79,7 @@
   .mini .cap{border:none;background:none;color:var(--muted);font-weight:600;padding:3px 0;width:100%;font-size:10.5px}
   .conn{flex:0 0 22px;display:flex;align-items:center;justify-content:center;color:var(--faint)}
   .conn svg{width:20px;height:20px}
-  .sys-loop{margin-top:12px;display:flex;align-items:center;gap:12px;border:1px dashed var(--line-2);border-radius:14px;padding:13px 18px;background:rgba(87,162,232,.04)}
+  .sys-loop{margin-top:12px;display:flex;align-items:center;gap:12px;border:1px dashed var(--line-2);border-radius:14px;padding:13px 18px;background:rgba(79,143,201,.04)}
   .sys-loop .ic{width:22px;height:22px;color:var(--azure);flex:none}
   .sys-loop p{margin:0;font-size:13px;color:var(--sub)}
   .sys-loop b{color:var(--ink);font-weight:700}
@@ -101,10 +101,10 @@
   .tab .tl{font-size:14.5px;font-weight:700}
   .tab .tr{font-size:11.5px;color:var(--muted);display:block;margin-top:2px;font-weight:600}
   .tab:hover{border-color:var(--line-2)}
-  .tab[aria-selected="true"]{border-color:var(--azure);background:linear-gradient(160deg,#12244a,#0d1830)}
-  .panel{border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,32px);background:linear-gradient(170deg,#0f1d38,#0b1526);min-height:280px}
+  .tab[aria-selected="true"]{border-color:var(--azure);background:linear-gradient(160deg,#143559,#0e2a4b)}
+  .panel{border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,32px);background:linear-gradient(170deg,#0e2a4b,#0e2a4b);min-height:280px}
   .panel h3{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:0}
-  .panel .tag{display:inline-block;margin-top:10px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#bcd4f5;border:1px solid var(--line-2);border-radius:999px;padding:4px 11px}
+  .panel .tag{display:inline-block;margin-top:10px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#a9cdec;border:1px solid var(--line-2);border-radius:999px;padding:4px 11px}
   .panel dl{margin:22px 0 0;display:grid;grid-template-columns:132px 1fr;gap:14px 20px}
   .panel dt{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--azure);padding-top:2px}
   .panel dd{margin:0;font-size:14.5px;color:var(--sub);line-height:1.55}
@@ -125,26 +125,26 @@
 
   /* worked example */
   .exhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  .badge{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0b1526;background:var(--azure);border-radius:999px;padding:5px 12px}
+  .badge{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0e2a4b;background:var(--azure);border-radius:999px;padding:5px 12px}
   .tl-list{margin-top:40px;position:relative;padding-left:0}
   .step{display:grid;grid-template-columns:56px 1fr;gap:20px;padding-bottom:30px;position:relative}
   .step:not(:last-child)::before{content:"";position:absolute;left:27px;top:44px;bottom:0;width:2px;background:linear-gradient(var(--line-2),transparent)}
   .step .marker{width:56px;height:44px;display:flex;align-items:center;justify-content:center}
   .step .dot{width:44px;height:44px;border-radius:13px;border:1px solid var(--line-2);background:var(--panel-2);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:var(--azure);font-variant-numeric:tabular-nums}
-  .step.flag .dot{border-color:rgba(87,162,232,.6);background:linear-gradient(160deg,#12244a,#0d1830)}
+  .step.flag .dot{border-color:rgba(79,143,201,.6);background:linear-gradient(160deg,#143559,#0e2a4b)}
   .step .body h4{font-size:17px;font-weight:700;letter-spacing:-.01em;margin:9px 0 8px}
   .step .body p{font-size:14.5px;color:var(--sub);margin:0 0 10px;line-height:1.6;max-width:66ch}
   .step .body p b{color:var(--ink);font-weight:600}
   .lens{display:flex;flex-direction:column;gap:7px;margin:6px 0 2px}
   .lens .lrow{font-size:13.5px;color:var(--sub);line-height:1.5;border-left:2px solid var(--line-2);padding-left:12px}
   .lens .lrow b{color:var(--azure);font-weight:700}
-  .callout{border:1px solid rgba(87,162,232,.4);border-radius:12px;padding:14px 16px;background:rgba(87,162,232,.05);font-size:13.5px;color:var(--sub);margin-top:4px}
+  .callout{border:1px solid rgba(79,143,201,.4);border-radius:12px;padding:14px 16px;background:rgba(79,143,201,.05);font-size:13.5px;color:var(--sub);margin-top:4px}
   .callout b{color:var(--ink)}
 
   /* cta */
-  .cta{border:1px solid var(--line-2);border-radius:24px;margin:clamp(52px,8vw,92px) 0;padding:clamp(40px,6vw,64px);text-align:center;background:linear-gradient(165deg,#12244a,#0b1526)}
+  .cta{border:1px solid var(--line-2);border-radius:24px;margin:clamp(52px,8vw,92px) 0;padding:clamp(40px,6vw,64px);text-align:center;background:linear-gradient(165deg,#143559,#0e2a4b)}
   .cta h2{font-size:clamp(25px,3.6vw,40px);font-weight:800;letter-spacing:-.03em;margin:0;text-wrap:balance}
-  .cta p{font-size:17px;color:#cdd8ee;margin:15px auto 26px;max-width:52ch}
+  .cta p{font-size:17px;color:#d8e5f0;margin:15px auto 26px;max-width:52ch}
 
   footer{padding:50px 0 60px;color:var(--muted);font-size:13.5px}
   .foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.foot-cols{display:flex;gap:52px;flex-wrap:wrap}
@@ -234,7 +234,7 @@
 <link rel="stylesheet" href="how-hero.css">
 <link rel="stylesheet" href="dimensional-heroes.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://erenforbusiness.com/how.html#webpage", "url": "https://erenforbusiness.com/how.html", "name": "How Eren Works | From First Look to AI Implementation", "isPartOf": {"@id": "https://erenforbusiness.com/#website"}, "dateModified": "2026-12-16"}]}</script>
-<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="eren-sea.css">
 </head><body class="page-how hp-preview hp-how">
 
 <nav><div class="nav-in">
@@ -244,7 +244,7 @@
 </div></nav><div role="main">
 
 <!-- OPENING -->
-<header class="how-hero"><div class="how-hero-inner"><p class="how-eyebrow" style="color:#d4e8f1!important"><span></span> How Eren operates</p><h1 style="color:#f8faf8!important">A clearer view.<br> A better way forward.</h1><p class="how-intro" style="color:#d8e6ed!important">Eren combines AI-assisted research with hands-on review to understand your business, identify what can improve, and build the changes you agree to.</p><div class="how-actions"><a class="how-btn" href="start.html?intent=first-look">Request a free First Look <span aria-hidden="true">↗</span></a><a class="how-link" href="#how-example">See an example <span aria-hidden="true">↓</span></a></div><p class="how-meta" style="color:#c8dce7!important">Free 15-minute conversation · No obligation</p><div class="how-process dh-process" aria-label="How the work moves forward"><div><span>01 / FIRST LOOK</span><h2>Start with a question.</h2><p>Tell us what you want to improve.</p></div><div><span>02 / MAP</span><h2>Map the work.</h2><p>Follow one job through and agree what AI should take on.</p></div><div><span>03 / IMPLEMENT</span><h2>Put AI to work.</h2><p>Set it up in your tools, test it and hand it over.</p></div></div><p class="how-boundary" style="color:#d5e5ec!important">AI Implementation is one fixed-price project. No monthly fees.</p></div></header>
+<header class="how-hero"><div class="how-hero-inner"><p class="how-eyebrow" style="color:#d8e5f0!important"><span></span> How Eren operates</p><h1 style="color:#fafbfd!important">A clearer view.<br> A better way forward.</h1><p class="how-intro" style="color:#d8e5f0!important">Eren combines AI-assisted research with hands-on review to understand your business, identify what can improve, and build the changes you agree to.</p><div class="how-actions"><a class="how-btn" href="start.html?intent=first-look">Request a free First Look <span aria-hidden="true">↗</span></a><a class="how-link" href="#how-example">See an example <span aria-hidden="true">↓</span></a></div><p class="how-meta" style="color:#c3d0dc!important">Free 15-minute conversation · No obligation</p><div class="how-process dh-process" aria-label="How the work moves forward"><div><span>01 / FIRST LOOK</span><h2>Start with a question.</h2><p>Tell us what you want to improve.</p></div><div><span>02 / MAP</span><h2>Map the work.</h2><p>Follow one job through and agree what AI should take on.</p></div><div><span>03 / IMPLEMENT</span><h2>Put AI to work.</h2><p>Set it up in your tools, test it and hand it over.</p></div></div><p class="how-boundary" style="color:#d8e5f0!important">AI Implementation is one fixed-price project. No monthly fees.</p></div></header>
 <!-- WHAT YOU'LL FIND ANSWERED -->
 <section><div class="shell">
   <h2 class="sec-h">Four questions owners ask first.</h2>

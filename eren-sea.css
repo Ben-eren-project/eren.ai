@@ -1,0 +1,65 @@
+/* One look for every page, taken from the home photo: deep sea navy, sky blue, cloud white (25 Dec 2026).
+   Linked last. Colors: navy 0a2240, ink 10233a, body 45525f, action 17568f, sky panel e6eef6, pale sky a9cdec, page f6f5f1. */
+
+/* 1. Page tops: the same evening horizon as the home page, with the menu resting on it */
+:root{--navh:77px}@media(max-width:1000px){:root{--navh:115px}}@media(max-width:760px) and (scripting:enabled){:root{--navh:65px}.hp-services{--navh:77px}}
+html:not(#_) body.hp-preview:not(.flow-page) :is(header.hero,header.lead,header.subhero,header.how-hero,header.about-creative-hero){margin-top:calc(-1*var(--navh))!important;color:#fff!important;border:0!important;
+background:linear-gradient(180deg,rgba(6,26,50,.55),rgba(6,26,50,.1) 30%,rgba(6,26,50,0) 60%),linear-gradient(90deg,rgba(8,30,58,.93),rgba(8,30,58,.74) 52%,rgba(8,30,58,.5)),url(img/hero/horizon-1400.webp) 50% 100%/cover no-repeat #0a2240!important}
+@media(min-width:1401px),(min-resolution:1.5dppx){html:not(#_) body.hp-preview:not(.flow-page) :is(header.hero,header.lead,header.subhero,header.how-hero,header.about-creative-hero){background-image:linear-gradient(180deg,rgba(6,26,50,.55),rgba(6,26,50,.1) 30%,rgba(6,26,50,0) 60%),linear-gradient(90deg,rgba(8,30,58,.93),rgba(8,30,58,.74) 52%,rgba(8,30,58,.5)),url(img/hero/horizon-2600.webp)!important}}
+html:not(#_) body.hp-preview:not(.flow-page) :is(header.hero,header.lead,header.subhero){padding-top:calc(var(--navh) + 72px)!important}
+html:not(#_) body.hp-preview header.how-hero{padding-top:calc(var(--navh) + clamp(56px,6vw,88px))!important}
+html:not(#_) body.hp-preview header.about-creative-hero{padding-top:var(--navh)!important}
+/* reading pages open sooner */
+html:not(#_) body.page-growth:not(.hp-first-look) header.subhero{min-height:0!important;padding-block:calc(var(--navh) + 66px) 74px!important}
+html:not(#_) body.hp-preview header:is(.hero,.lead,.subhero) h1,html:not(#_) body.hp-preview header:is(.hero,.lead,.subhero) h1 *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:not(#_) body.hp-preview header:is(.hero,.lead,.subhero) .shell :is(p,.big,.note,.small-note){color:#dbe7f2!important;-webkit-text-fill-color:currentColor!important}
+html:not(#_) body.hp-preview header:is(.hero,.lead,.subhero) .ey{color:#a9cdec!important;-webkit-text-fill-color:currentColor!important}
+@media(max-width:900px){html:not(#_) body.hp-preview:not(.flow-page) :is(header.hero,header.lead,header.subhero){padding:calc(var(--navh) + 40px) 20px 52px!important}html:not(#_) body.hp-preview header.how-hero{padding:calc(var(--navh) + 40px) 16px 0!important}}
+/* the menu over the picture, until the page scrolls */
+html:not(#_) body.hp-preview:not(.flow-page) nav:not(.scrolled){background:transparent!important;border-color:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html:not(#_) body.hp-preview:not(.flow-page) nav:not(.scrolled) :is(.nav-links>a,.nav-dd-link,.brand,.nav-menu){color:#fff!important;-webkit-text-fill-color:#fff}
+html:not(#_) body.hp-preview:not(.flow-page) nav:not(.scrolled) .nav-links a.on:after{background:#fff!important}
+html:not(#_) body.hp-preview:not(.flow-page) nav:not(.scrolled) .nav-menu{border-color:rgba(255,255,255,.45)!important;background:transparent!important}
+html:not(#_) body.hp-preview:not(.flow-page) nav:not(.scrolled) .nav-links.collapsible.open :is(a,.nav-dd-link){color:#10233a!important;-webkit-text-fill-color:currentColor}
+html:not(#_) body.hp-preview:not(.flow-page) nav:not(.scrolled) .hawk{background-image:url(img/brand/eren-hawk-dark.png)}
+
+/* 2. Buttons: one blue pill for the main action, a white pill when it sits on the photo, an underlined link for the second choice */
+html:not(#_) body :is(nav .btn.sm,.btn:not(.ghost),.ac-button,.send,.step-next,.offer-action,.eh-primary,.how-btn,.page-start button,.ct-back){border-radius:999px!important;font-weight:600!important;letter-spacing:0!important;box-shadow:none!important;transition:background-color .15s,color .15s!important}
+html:not(#_) body :is(.btn:not(.sm):not(.ghost),.ac-button,.send,.step-next,.eh-primary,.how-btn,.page-start button,.ct-back){display:inline-flex!important;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 24px!important;font-size:15px!important;line-height:1.2!important}
+html:not(#_) body :is(nav .btn.sm,.btn:not(.ghost),.ac-button,.send,.step-next,.page-start button,.ct-back){background:#17568f!important;border:1px solid #17568f!important;color:#fff!important;-webkit-text-fill-color:#fff}
+html:not(#_) body :is(nav .btn.sm,.btn:not(.ghost),.ac-button,.send,.step-next,.page-start button,.ct-back):hover{background:#0f4274!important;border-color:#0f4274!important}
+html:not(#_) body :is(header:is(.hero,.lead,.subhero) .btn,.how-btn,.eh-primary){background:#fff!important;border:1px solid #fff!important;color:#10233a!important;-webkit-text-fill-color:#10233a}
+html:not(#_) body :is(header:is(.hero,.lead,.subhero) .btn,.how-btn,.eh-primary):hover{background:#e6eef6!important;border-color:#e6eef6!important}
+html:not(#_) body :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #4f8fc9!important;outline-offset:3px!important}
+
+/* 3. Headings: one serif for every page title and section title */
+html:not(#_) body :is(h1,section h2,main h2,.step-title,.ct-card h1,.ct-card h2):not(.eh-window *):not(.hxp *){font-family:Georgia,"Times New Roman",serif!important;font-weight:400!important}
+html:not(#_) body section :is(h1,h2,h3):not(.dark *){text-wrap:balance}
+
+html:not(#_) body .engagement strong{font-family:Georgia,"Times New Roman",serif!important;font-weight:400!important;letter-spacing:-.03em}
+html:not(#_) body.hp-preview header.subhero h1{max-width:14em!important}html:not(#_) body.hp-preview header:is(.hero,.lead,.subhero) p{text-wrap:pretty}
+/* the price band joins the blues */
+html:not(#_) body .engagement{background:#fff!important}
+
+/* 4. Footers match on every page */
+html:not(#_) body footer a{color:#45525f!important}html:not(#_) body footer a:hover{color:#17568f!important}
+
+/* 5. Guide pictures: light writing on the navy panels */
+html:not(#_) body :is(.gf-panel,.gidx-thumb){--ink:#f6f5f1;--sub:#d8e5f0;--muted:#c3d0dc;--azure:#a9cdec;--line:rgba(169,205,236,.22);--line-2:rgba(169,205,236,.34);color:#f6f5f1}
+html:not(#_) body .gf-panel :is(li,p,span,figcaption):not(.gf-sheet *):not(.gf-hop span):not(.gf-k){color:#d8e5f0!important;-webkit-text-fill-color:currentColor!important}
+html:not(#_) body .gf-panel :is(b,strong,.gf-node,.gf-node *):not(.gf-sheet *):not(.gf-outs>li>b):not(.gf-caution b){color:#f6f5f1!important;-webkit-text-fill-color:currentColor!important}
+html:not(#_) body .gf-panel .gf-outs>li>b{color:#a9cdec!important}html:not(#_) body .gf-panel .gf-caution b{color:#e8b56a!important}
+html:not(#_) body .gf-panel .gf-sheet{--ink:#0e2a4b;--sub:#45525f;--muted:#566270;color:#0e2a4b}
+/* paper sheets sit flat, without the hard offset shadow */
+html:not(#_) body :is(.trace,.gf-sheet,.flow-sheet){box-shadow:0 18px 40px -22px rgba(10,34,64,.45)!important;border-radius:12px}
+
+/* 6. The two longer forms */
+html:not(#_) body.flow-page :is(.req,label .r,label sup,.star,.ast){color:#a8231c!important}
+html:not(#_) body.flow-page .flow-sheet{border-radius:14px}
+html:not(#_) body.flow-page :is(.flow,.flow-preview){--f-azure:#17568f;--f-muted:#566270}
+html:not(#_) body.flow-page .trust{color:#566270!important}html:not(#_) body.flow-page .flow-save{color:#17568f!important}
+html:not(#_) body .gx-web-nav span{color:#566270!important}html:not(#_) body .eh-divider{color:#64717f!important}
+html:not(#_) body .engagement-price strong{line-height:1.12!important;margin:6px 0 10px}html:not(#_) body .engagement-price strong small{display:block;margin-top:8px;line-height:1.5}
+/* no single word left on its own line */
+@media(min-width:901px){html:not(#_) body.page-growth:not(.hp-first-look) header.subhero>.shell{max-width:860px!important}html:not(#_) body.page-growth:not(.hp-first-look) header.subhero h1{max-width:none!important}}
+html:not(#_) body .ct-say{text-wrap:balance}

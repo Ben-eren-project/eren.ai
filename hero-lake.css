@@ -26,4 +26,4 @@ html body.page-index nav:not(.scrolled) .hawk{background-image:url(img/brand/ere
 @media(max-width:700px) and (max-height:740px){.lk-hero .eh-caption{display:none}.lk-bg:after{background:linear-gradient(180deg,rgba(3,22,46,.5),rgba(3,22,46,.66) 70%,transparent 82%,transparent 92%,#0a2240)}}
 @media(min-width:600px) and (max-width:900px){.lk-copy{top:140px}}
 @media(prefers-reduced-motion:reduce){.lk-im{transition:none}}
-:root{--navh:77px}@media(max-width:900px){:root{--navh:115px}}@media(max-width:760px) and (scripting:enabled){:root{--navh:65px}}
+:root{--navh:77px}@media(max-width:1000px){:root{--navh:115px}}@media(max-width:760px) and (scripting:enabled){:root{--navh:65px}}

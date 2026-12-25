@@ -6,24 +6,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:ital,wght@1,400&display=swap">
 <style>
-  :root{--bg:#080D18;--bg-2:#0B1526;--panel:#101E3A;--panel-2:#0D1830;--ink:#EDF2FB;--sub:#AAB7D0;--muted:#7A87A4;--faint:#59668A;--navy:#1B3A6B;--blue:#3F7BD6;--azure:#57A2E8;--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.14);--grad:linear-gradient(120deg,#57a2e8 0%,#2f62b8 45%,#122a52 100%);color-scheme:dark}
+  :root{--bg:#0a2240;--bg-2:#0e2a4b;--panel:#0e2a4b;--panel-2:#0e2a4b;--ink:#eff4f9;--sub:#c3d0dc;--muted:#8a98a8;--faint:#45525f;--navy:#1b4670;--blue:#4f8fc9;--azure:#4f8fc9;--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.14);--grad:linear-gradient(120deg,#4f8fc9 0%,#17568f 45%,#143559 100%);color-scheme:dark}
   *{box-sizing:border-box}html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
   .shell{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
   .grad-text{background:var(--grad);background-size:200% 200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:drift 14s ease-in-out infinite}
   @keyframes drift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-  .btn{font-family:inherit;font-weight:700;font-size:14px;color:#fff;border:none;cursor:pointer;border-radius:11px;padding:13px 22px;display:inline-block;background:var(--grad);background-size:220% 220%;animation:drift 14s ease-in-out infinite;box-shadow:0 12px 30px -12px rgba(63,123,214,.6);transition:filter .15s}
+  .btn{font-family:inherit;font-weight:700;font-size:14px;color:#ffffff;border:none;cursor:pointer;border-radius:11px;padding:13px 22px;display:inline-block;background:var(--grad);background-size:220% 220%;animation:drift 14s ease-in-out infinite;box-shadow:0 12px 30px -12px rgba(79,143,201,.6);transition:filter .15s}
   .btn:hover{filter:brightness(1.09)} .btn.sm{padding:10px 18px}
-  .btn.ghost{background:transparent;border:1px solid var(--line-2);box-shadow:none;color:var(--ink);animation:none}.btn.ghost:hover{border-color:var(--azure);background:rgba(87,162,232,.08)}
-  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(8,13,24,.72);border-bottom:1px solid var(--line)}
+  .btn.ghost{background:transparent;border:1px solid var(--line-2);box-shadow:none;color:var(--ink);animation:none}.btn.ghost:hover{border-color:var(--azure);background:rgba(79,143,201,.08)}
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(10,34,64,.72);border-bottom:1px solid var(--line)}
   .nav-in{max-width:1160px;margin:0 auto;padding:14px clamp(20px,4vw,40px);display:flex;align-items:center;justify-content:space-between}
   .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.03em}.brand .mark{width:26px;height:26px;flex:none}
   .nav-links{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:600;color:var(--sub)}.nav-links a:hover{color:var(--ink)}.nav-links a.on{color:var(--ink)}
   .nav-r{display:flex;align-items:center;gap:16px}.signin{font-size:14px;font-weight:600;color:var(--sub)}.signin:hover{color:var(--ink)}
   @media(max-width:820px){.nav-links,.signin{display:none}}
   .subhero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-  .subhero .glow{position:absolute;left:60%;top:20%;width:min(760px,110vw);height:480px;border-radius:50%;background:radial-gradient(circle,rgba(63,123,214,.18),transparent 62%);filter:blur(56px);z-index:0}
+  .subhero .glow{position:absolute;left:60%;top:20%;width:min(760px,110vw);height:480px;border-radius:50%;background:radial-gradient(circle,rgba(79,143,201,.18),transparent 62%);filter:blur(56px);z-index:0}
   .subhero-in{position:relative;z-index:1;padding:clamp(60px,10vw,120px) 0 clamp(44px,6vw,64px);max-width:760px}
   .ey{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
   h1{font-size:clamp(38px,6vw,66px);font-weight:800;letter-spacing:-.04em;line-height:1.03;margin:16px 0 0;text-wrap:balance}
@@ -36,7 +36,7 @@
   .story{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,58px);align-items:center;margin-top:8px}
   .story p{color:var(--sub);font-size:16.5px;line-height:1.65;margin:0 0 16px}
   .story p b{color:var(--ink)}
-  .short{border:1px solid var(--line);border-radius:20px;padding:30px;background:linear-gradient(160deg,#101e3a,#0b1526)}
+  .short{border:1px solid var(--line);border-radius:20px;padding:30px;background:linear-gradient(160deg,#0e2a4b,#0e2a4b)}
   .short h3{font-size:18px;font-weight:800;margin:0 0 14px}
   .short .row{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
   .short .row:first-of-type{border-top:none}.short .row span:last-child{color:var(--sub);text-align:right}
@@ -49,7 +49,7 @@
   @media(max-width:820px){.chain{grid-template-columns:1fr 1fr}}
 
   .beliefs{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
-  .belief{border:1px solid var(--line);border-radius:18px;padding:26px;background:linear-gradient(160deg,#101e3a,#0b1526)}
+  .belief{border:1px solid var(--line);border-radius:18px;padding:26px;background:linear-gradient(160deg,#0e2a4b,#0e2a4b)}
   .belief h3{font-size:19px;font-weight:800;letter-spacing:-.01em;margin:0 0 8px}
   .belief p{font-size:14.5px;color:var(--sub);margin:0;line-height:1.6}
   @media(max-width:700px){.beliefs{grid-template-columns:1fr}}
@@ -62,10 +62,10 @@
   @media(max-width:820px){.future{grid-template-columns:1fr}}
 
   .cta{position:relative;overflow:hidden;border-radius:28px;margin:clamp(56px,8vw,96px) 0;padding:clamp(44px,7vw,74px);text-align:center;border:1px solid var(--line-2);isolation:isolate}
-  .cta::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(90% 120% at 15% 0%,#3f7bd6 0%,transparent 55%),radial-gradient(90% 120% at 90% 30%,#2b57a6 0%,transparent 55%),linear-gradient(120deg,#12244a,#0c1830);background-size:200% 200%;animation:drift 18s ease-in-out infinite}
-  .cta::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(7,12,24,.2)}
+  .cta::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(90% 120% at 15% 0%,#4f8fc9 0%,transparent 55%),radial-gradient(90% 120% at 90% 30%,#17568f 0%,transparent 55%),linear-gradient(120deg,#143559,#0e2a4b);background-size:200% 200%;animation:drift 18s ease-in-out infinite}
+  .cta::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(10,34,64,.2)}
   .cta h2{font-size:clamp(26px,4.2vw,44px);font-weight:800;letter-spacing:-.03em;margin:0}
-  .cta p{font-size:18px;color:#cdd8ee;margin:16px auto 28px;max-width:50ch}
+  .cta p{font-size:18px;color:#d8e5f0;margin:16px auto 28px;max-width:50ch}
   footer{padding:50px 0 60px;color:var(--muted);font-size:13.5px}
   .foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.foot-cols{display:flex;gap:52px;flex-wrap:wrap}
   .foot-cols h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:0 0 12px}.foot-cols a{display:block;font-size:14px;color:var(--sub);margin-bottom:9px}.foot-cols a:hover{color:var(--ink)}
@@ -158,13 +158,13 @@
 .checklist{display:flex;flex-direction:column;gap:15px;margin-top:24px}
 .ci{display:flex;gap:14px;align-items:flex-start}.ci .dot{margin-top:6px;width:8px;height:8px;border-radius:50%;flex:none;background:var(--grad)}
 .ci b{font-weight:700}.ci span{color:var(--sub)}
-.quote{border:1px solid var(--line);border-radius:22px;padding:32px;background:linear-gradient(160deg,#101e3a,#0b1526)}
+.quote{border:1px solid var(--line);border-radius:22px;padding:32px;background:linear-gradient(160deg,#0e2a4b,#0e2a4b)}
 .quote p{font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.4;margin:0}
 .quote .src{margin-top:18px;font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 </style>
 <link rel="stylesheet" href="horizon-pages.css">
 <link rel="stylesheet" href="creative-about.css">
-<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="eren-sea.css">
 </head><body class="page-about hp-preview hp-about">
 
 <nav><div class="nav-in">
@@ -173,10 +173,10 @@
   <div class="nav-r"><a class="btn sm" href="start.html?intent=first-look">Request a free First Look</a></div>
 </div></nav><div role="main">
 
-<header class="about-creative-hero"><div class="ac-wrap"><div class="ac-hero-grid"><div><p class="ac-kicker" style="color:#b5d5e4!important">EREN FOR BUSINESS <span> / </span> ABOUT</p><h1 style="color:#f7faf8!important">The right change<br> starts with a closer look.</h1><p class="ac-lede" style="color:#d0e0e8!important">A business is more than its website — and the best next step isn’t always the most obvious one.</p><a class="ac-link" href="#ac-story">The thinking behind Eren <span aria-hidden="true">↓</span></a></div><aside class="ac-margin"><span>THE IDEA</span><blockquote>“Understand the problem before committing to the solution.”</blockquote><div class="ac-rule"></div><p>Perspective before prescription.</p></aside></div><div class="ac-hero-base"><span>BUILT AROUND YOUR BUSINESS</span><span>ROCKFORD, ILLINOIS · WORKING ONLINE</span></div></div></header>
+<header class="about-creative-hero"><div class="ac-wrap"><div class="ac-hero-grid"><div><p class="ac-kicker" style="color:#a9cdec!important">EREN FOR BUSINESS <span> / </span> ABOUT</p><h1 style="color:#fafbfd!important">The right change<br> starts with a closer look.</h1><p class="ac-lede" style="color:#c3d0dc!important">A business is more than its website — and the best next step isn’t always the most obvious one.</p><a class="ac-link" href="#ac-story">The thinking behind Eren <span aria-hidden="true">↓</span></a></div><aside class="ac-margin"><span>THE IDEA</span><blockquote>“Understand the problem before committing to the solution.”</blockquote><div class="ac-rule"></div><p>Perspective before prescription.</p></aside></div><div class="ac-hero-base"><span>BUILT AROUND YOUR BUSINESS</span><span>ROCKFORD, ILLINOIS · WORKING ONLINE</span></div></div></header>
 <section class="ac-story" id="ac-story"><div class="ac-wrap ac-story-grid"><div><p class="ac-label">A NOTE FROM THE FOUNDER</p><h2>There’s a person<br> behind the process.</h2><p class="ac-signature">— Ben, founder of Eren</p></div><div class="ac-story-body"><p class="ac-lead-text">I’m Ben. I started Eren to help business owners make sense of what to improve and what to leave alone.</p><p>Your business has its own way of working. A page, a tool or a handoff might look simple from the outside, but the details matter. I review the findings and work through the decisions with you.</p><p>AI supports the research and implementation. Your business context, the evidence and human review shape what we recommend.</p></div></div></section>
 <section class="ac-pov" id="why"><div class="ac-wrap"><div class="ac-pov-head"><p class="ac-label">THE EREN POINT OF VIEW</p><h2>Better work starts with<br> better questions.</h2></div><div class="ac-lines"><article><span>01</span><h3>Look beyond the request.</h3><p>A requested fix is a starting point. We look at how the work actually happens before recommending a change.</p></article><article><span>02</span><h3>Show your work.</h3><p>Findings are tied to evidence, with the important unknowns made clear.</p></article><article><span>03</span><h3>Leave the decision with you.</h3><p>Your goals and constraints matter. The scope, one fixed price and the checks are agreed before an Implementation starts.</p></article></div></div></section>
-<section class="ac-close"><div class="ac-wrap ac-close-grid"><div><p class="ac-label">A GOOD PLACE TO BEGIN</p><h2>Bring what’s on<br> your mind.</h2><p>The first conversation is free and takes about 15 minutes. We’ll talk through the situation and whether AI implementation is a useful next step.</p><a class="ac-button" href="start.html?intent=first-look">Request a free First Look <span aria-hidden="true">↗</span></a></div><div class="ac-close-note"><span>NO PRESSURE TO HAVE IT SOLVED</span><p style="color:#fff!important">Start with the question.<br><em>We’ll work through what comes next.</em></p><div>Paid work starts only by agreement.</div></div></div></section>
+<section class="ac-close"><div class="ac-wrap ac-close-grid"><div><p class="ac-label">A GOOD PLACE TO BEGIN</p><h2>Bring what’s on<br> your mind.</h2><p>The first conversation is free and takes about 15 minutes. We’ll talk through the situation and whether AI implementation is a useful next step.</p><a class="ac-button" href="start.html?intent=first-look">Request a free First Look <span aria-hidden="true">↗</span></a></div><div class="ac-close-note"><span>NO PRESSURE TO HAVE IT SOLVED</span><p style="color:#ffffff!important">Start with the question.<br><em>We’ll work through what comes next.</em></p><div>Paid work starts only by agreement.</div></div></div></section>
 </div><footer><div class="shell">
   <div class="foot">
     <div><a class="brand" href="/"><span class="hawk" aria-hidden="true"></span>Eren</a><div style="margin-top:10px;max-width:34ch">Put AI to work in your business.</div>

@@ -8,11 +8,11 @@
 <style>@font-face{font-family:Inter;src:url(fonts/inter-latin-var.woff) format("woff");font-weight:100 900;font-display:swap}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,400&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,400&display=swap"></noscript>
 <style>
   :root{
-    --bg:#080D18;--bg-2:#0B1526;--panel:#101E3A;--panel-2:#0D1830;
-    --ink:#EDF2FB;--sub:#AAB7D0;--muted:#7A87A4;--faint:#59668A;
-    --navy:#1B3A6B;--blue:#3F7BD6;--azure:#57A2E8;
+    --bg:#0a2240;--bg-2:#0e2a4b;--panel:#0e2a4b;--panel-2:#0e2a4b;
+    --ink:#eff4f9;--sub:#c3d0dc;--muted:#8a98a8;--faint:#45525f;
+    --navy:#1b4670;--blue:#4f8fc9;--azure:#4f8fc9;
     --line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.14);
-    --grad:linear-gradient(120deg,#57a2e8 0%,#2f62b8 45%,#122a52 100%);
+    --grad:linear-gradient(120deg,#4f8fc9 0%,#17568f 45%,#143559 100%);
     color-scheme:dark;
   }
   *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -21,13 +21,13 @@
   .shell{max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
   .grad-text{background:var(--grad);background-size:200% 200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:drift 14s ease-in-out infinite}
   @keyframes drift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-  .btn{font-family:inherit;font-weight:700;font-size:14px;color:#fff;border:none;cursor:pointer;border-radius:11px;padding:13px 22px;display:inline-block;background:var(--grad);background-size:220% 220%;animation:drift 14s ease-in-out infinite;box-shadow:0 12px 30px -12px rgba(63,123,214,.6);transition:filter .15s}
+  .btn{font-family:inherit;font-weight:700;font-size:14px;color:#ffffff;border:none;cursor:pointer;border-radius:11px;padding:13px 22px;display:inline-block;background:var(--grad);background-size:220% 220%;animation:drift 14s ease-in-out infinite;box-shadow:0 12px 30px -12px rgba(79,143,201,.6);transition:filter .15s}
   .btn:hover{filter:brightness(1.09)}
   .btn.sm{padding:10px 18px}
   .btn.ghost{background:transparent;border:1px solid var(--line-2);box-shadow:none;color:var(--ink);animation:none}
-  .btn.ghost:hover{border-color:var(--azure);background:rgba(87,162,232,.08)}
+  .btn.ghost:hover{border-color:var(--azure);background:rgba(79,143,201,.08)}
 
-  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(8,13,24,.72);border-bottom:1px solid var(--line)}
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(10,34,64,.72);border-bottom:1px solid var(--line)}
   .nav-in{max-width:1160px;margin:0 auto;padding:14px clamp(20px,4vw,40px);display:flex;align-items:center;justify-content:space-between}
   .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.03em}
   .brand .mark{width:26px;height:26px;flex:none}
@@ -39,10 +39,10 @@
 
   .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
   .hero-flow{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
-  .hero-glow{position:absolute;inset:0;background:radial-gradient(58% 55% at 74% 45%,rgba(63,123,214,.18),transparent 70%);z-index:0}
+  .hero-glow{position:absolute;inset:0;background:radial-gradient(58% 55% at 74% 45%,rgba(79,143,201,.18),transparent 70%);z-index:0}
   .hero-in{position:relative;z-index:1;padding:clamp(64px,11vw,132px) 0 clamp(56px,8vw,110px);max-width:760px}
   .pill{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;color:var(--sub);border:1px solid var(--line-2);border-radius:999px;padding:7px 14px;background:rgba(255,255,255,.02)}
-  .pill .d{width:7px;height:7px;border-radius:50%;background:var(--azure);box-shadow:0 0 10px 1px rgba(87,162,232,.8)}
+  .pill .d{width:7px;height:7px;border-radius:50%;background:var(--azure);box-shadow:0 0 10px 1px rgba(79,143,201,.8)}
   h1{font-size:clamp(40px,6.6vw,76px);font-weight:800;letter-spacing:-.04em;line-height:1.02;margin:22px 0 0;text-wrap:balance}
   .hero p{font-size:clamp(17px,2.2vw,21px);color:var(--sub);max-width:56ch;margin:22px 0 0}
   .hero-cta{margin-top:34px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -60,13 +60,13 @@
 
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
   .card{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;padding:28px 26px;min-height:250px;display:flex;flex-direction:column;border:1px solid var(--line)}
-  .card::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(120% 130% at 20% 12%,#3f7bd6 0%,transparent 52%),radial-gradient(130% 120% at 88% 22%,#274d92 0%,transparent 50%),linear-gradient(150deg,#0f1f3d,#16294c 60%,#0b1730);background-size:200% 200%;animation:drift 17s ease-in-out infinite}
-  .card::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(7,12,24,.28)}
+  .card::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(120% 130% at 20% 12%,#4f8fc9 0%,transparent 52%),radial-gradient(130% 120% at 88% 22%,#17568f 0%,transparent 50%),linear-gradient(150deg,#0e2a4b,#143559 60%,#0e2a4b);background-size:200% 200%;animation:drift 17s ease-in-out infinite}
+  .card::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(10,34,64,.28)}
   .card:nth-child(2)::before{animation-duration:20s;animation-direction:reverse}
   .card:nth-child(3)::before{animation-duration:23s;filter:hue-rotate(6deg)}
-  .card .k{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#bcd4f5}
+  .card .k{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a9cdec}
   .card h3{font-size:21px;font-weight:800;letter-spacing:-.02em;margin:14px 0 9px}
-  .card p{font-size:14.5px;color:#c9d5ec;margin:0;line-height:1.55}
+  .card p{font-size:14.5px;color:#a9cdec;margin:0;line-height:1.55}
 
   .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:40px}
   .flow .n{border:1px solid var(--line);border-radius:14px;padding:16px 14px;background:var(--panel-2);font-size:13px;font-weight:600}
@@ -77,15 +77,15 @@
   .checklist{display:flex;flex-direction:column;gap:15px;margin-top:24px}
   .ci{display:flex;gap:14px;align-items:flex-start}.ci .dot{margin-top:6px;width:8px;height:8px;border-radius:50%;flex:none;background:var(--grad)}
   .ci b{font-weight:700}.ci span{color:var(--sub)}
-  .quote{border:1px solid var(--line);border-radius:22px;padding:32px;background:linear-gradient(160deg,#101e3a,#0b1526)}
+  .quote{border:1px solid var(--line);border-radius:22px;padding:32px;background:linear-gradient(160deg,#0e2a4b,#0e2a4b)}
   .quote p{font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.4;margin:0}
   .quote .src{margin-top:18px;font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 
   .cta{position:relative;overflow:hidden;border-radius:28px;margin:clamp(60px,9vw,100px) 0;padding:clamp(44px,7vw,78px);text-align:center;border:1px solid var(--line-2);isolation:isolate}
-  .cta::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(90% 120% at 15% 0%,#3f7bd6 0%,transparent 55%),radial-gradient(90% 120% at 90% 30%,#2b57a6 0%,transparent 55%),linear-gradient(120deg,#12244a,#0c1830);background-size:200% 200%;animation:drift 18s ease-in-out infinite}
-  .cta::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(7,12,24,.2)}
+  .cta::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(90% 120% at 15% 0%,#4f8fc9 0%,transparent 55%),radial-gradient(90% 120% at 90% 30%,#17568f 0%,transparent 55%),linear-gradient(120deg,#143559,#0e2a4b);background-size:200% 200%;animation:drift 18s ease-in-out infinite}
+  .cta::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(10,34,64,.2)}
   .cta h2{font-size:clamp(28px,4.4vw,48px);font-weight:800;letter-spacing:-.03em;margin:0;text-wrap:balance}
-  .cta p{font-size:18px;color:#cdd8ee;margin:16px auto 28px;max-width:50ch}
+  .cta p{font-size:18px;color:#d8e5f0;margin:16px auto 28px;max-width:50ch}
 
   footer{padding:50px 0 60px;color:var(--muted);font-size:13.5px}
   .foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
@@ -163,16 +163,16 @@
   .closer .closer-title em{font-family:Lora,Georgia,'Times New Roman',serif;font-style:italic;color:var(--sub)}
   .closer .closer-link{font-size:14px;color:var(--sub);white-space:nowrap;transition:color .15s;padding-bottom:8px}
   .closer .closer-link:hover{color:var(--azure)}
-  .closer .film{position:relative;margin-top:34px;border:1px solid var(--line-2);border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(160deg,#0b1526,#0d1830)}
-  .closer .film-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#05080f;display:block}
+  .closer .film{position:relative;margin-top:34px;border:1px solid var(--line-2);border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(160deg,#0e2a4b,#0e2a4b)}
+  .closer .film-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0a2240;display:block}
   .closer .film-poster{position:absolute;inset:0;cursor:pointer}
   .closer .film-radar{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
   .closer .film-top,.closer .film-bottom{position:absolute;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,2.5vw,28px);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);z-index:2}
   .closer .film-top{top:0}.closer .film-bottom{bottom:0}
   .closer .film-bottom .film-cap{color:var(--sub);letter-spacing:.02em;text-transform:none;font-size:13px}
   .closer .film-arrow{color:var(--azure);font-size:15px}
-  .closer .film-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;border:1px solid var(--line-2);background:rgba(8,13,24,.5);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s,border-color .15s,background .15s;z-index:3}
-  .closer .film-play:hover{transform:translate(-50%,-50%) scale(1.06);border-color:var(--azure);background:rgba(63,123,214,.16)}
+  .closer .film-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;border:1px solid var(--line-2);background:rgba(10,34,64,.5);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s,border-color .15s,background .15s;z-index:3}
+  .closer .film-play:hover{transform:translate(-50%,-50%) scale(1.06);border-color:var(--azure);background:rgba(79,143,201,.16)}
   .closer .film-play svg{width:22px;height:22px;margin-left:3px;fill:var(--ink)}
   @media(max-width:700px){.closer .closer-head{align-items:flex-start}.closer .film-play{width:60px;height:60px}}
 </style><link rel="stylesheet" href="eren-editorial.css"><link rel="stylesheet" href="home-figures.css"><link rel="stylesheet" href="hero-scene.css"><link rel="stylesheet" href="faq-x.css">
@@ -200,7 +200,7 @@
 <link rel="stylesheet" href="horizon-section.css">
 <link rel="stylesheet" href="dimensional-heroes.css">
 <link rel="stylesheet" href="serve-style.css">
-<link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="hero-lake.css?v=ship">
+<link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="eren-sea.css"><link rel="stylesheet" href="hero-lake.css?v=ship">
 </head><body class="page-index">
 
 <nav><div class="nav-in">
@@ -222,10 +222,10 @@
 <!-- Hero photo: Marek Piwnicki, https://unsplash.com/photos/FXrr0vo8sZg, Unsplash License. -->
 <header class="eh-hero lk-hero"><div class="lk-bg" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="data:image/webp;base64,UklGRgwBAABXRUJQVlA4IAABAABwCACdASooAEcAPulep02pOKOjMRgNsxAdCUAYjAfGbfHqZKWf7sNJWyP1ua/4GgTucNhJVNBV7cjvd6Xv49Lxwn8ee7zgZtXeHvegAP7qAb3QDvZfih5rewdyf4r+VXrJocOg1fv9ndKZpdnXtK/xADzoY6UNNljYWQdpkLZsnckqp43WXpucca/0vDq7IzhmaGtTTR+l+Q43Xh/k1ykJThT1OwWk1QYLz4BD46ddY0StNebvEavpHSRXcr7a3ENzsCuyLtEdW7aP4qgw/7GRuUvZcB5GQEyQo0ff7Uzp7RUgXccW7qfe1RTkZeDbh8dwRjoN1F1e3whT2h12QAAA"><img class="lk-ph" src="data:image/webp;base64,UklGRgoBAABXRUJQVlA4IP4AAADQCQCdASpAACQAPu1qrE+ppiQiLVM7aTAdiWMAyBfkDPX/4D0uVM4or8KJiiVelceh8KqLpe+XTZHVU5LqKSPzzDVu3j7LrnCs6J1NqiuxtyapBtnCEAAA/u6PoMRCOZk+t9vrUjdhy/XpGL4NvP7Jx4FLLr+VOsjKxmUZxdX2wkRBXCOQ0/Q03r3QBt3HD9hWUz9ITwm71VYI+nKuybr6MgwsrePq4nUHqhrfAfsLz4Pocwb8VhY4HvvUa7724XhYa1/GMd/vSFD36xzDtMYRdE4vgLqIfwi6t5ojzZ7Gp1sPHfGmZXkoph3voSK3nVRkOrsJ0MmnSeq4/Q8AAA==" alt="" width="4894" height="2736"></picture><picture><source media="(max-width:700px)" srcset="img/hero/ship-m.webp" type="image/webp"><source media="(max-width:700px)" srcset="img/hero/ship-m.jpg"><source srcset="img/hero/ship-1600.webp 1600w, img/hero/ship-2200.webp 2200w, img/hero/ship-3000.webp 3000w, img/hero/ship-4400.webp 4400w" sizes="max(122vw, 200vh)" type="image/webp"><img class="lk-im" src="img/hero/ship.jpg" alt="" width="4894" height="2736" fetchpriority="high" decoding="async"></picture></div><script>(function(){var i=document.querySelector(".lk-im");if(i.complete&&i.naturalWidth)return;i.classList.add("wait");function go(){(i.decode?i.decode():Promise.resolve()).catch(function(){}).then(function(){requestAnimationFrame(function(){i.classList.remove("wait")})})}if(i.complete)go();else{i.onload=go;i.onerror=function(){i.classList.remove("wait")}}})()</script>
 <div class="lk-copy">
-<h1 style=";color:#f7f8f4!important">See what’s holding<br/> your business back.</h1>
-<p class="eh-lede" style=";color:#eaf1f5!important">Eren uses AI and hands-on expertise to find opportunities across your website, workflow and tools. Then we build the improvements you choose.</p>
+<h1 style=";color:#f6f5f1!important">See what’s holding<br/> your business back.</h1>
+<p class="eh-lede" style=";color:#e6eef6!important">Eren uses AI and hands-on expertise to find opportunities across your website, workflow and tools. Then we build the improvements you choose.</p>
 <div class="eh-actions"><a class="eh-primary" href="start.html?intent=first-look">Request a free First Look <span aria-hidden="true">↗</span></a><a class="eh-secondary" href="how.html">See how Eren works <span aria-hidden="true">→</span></a></div>
-<p class="eh-caption" style=";color:#eaf1f5!important">Free 15-minute conversation <span aria-hidden="true">·</span> No obligation</p>
+<p class="eh-caption" style=";color:#e6eef6!important">Free 15-minute conversation <span aria-hidden="true">·</span> No obligation</p>
 </div></header><script>(function(){var n=document.querySelector("nav"),r=document.documentElement;function f(){if(!n.classList.contains("scrolled"))r.style.setProperty("--navh",n.offsetHeight+"px")}f();if(window.ResizeObserver)new ResizeObserver(f).observe(n);else addEventListener("resize",f)})()</script>
 <div class="eh-band"><div class="eh-shell">
 <div aria-label="Illustrative example of how Eren approaches a business problem" class="eh-showcase">
@@ -270,7 +270,7 @@
     <div class="serve-cols">
       <span class="serve-k" aria-hidden="true">An Implementation might include</span>
       <div class="serve-col">
-        <h3><i style="--c:#a8d1f1" aria-hidden="true"></i>Website</h3>
+        <h3><i style="--c:#a9cdec" aria-hidden="true"></i>Website</h3>
         <p>A professional website tailored to your business, with the tools and connections it needs to work.</p>
         <ul aria-label="An Implementation might include"><li>A professional website tailored to the client's needs and business. All projects are one-time payments under contract for agreed-upon changes.</li><li>Fully functional backend tools, including online payments or orders, bookings, quotes, etc.</li><li>Integration across your organization's software.</li></ul>
       </div>
@@ -280,7 +280,7 @@
         <ul aria-label="An Implementation might include"><li>Connect the tools your team uses, reduce repeated work, and keep information organized across your business.</li><li>Improve existing software or build custom tools around your needs.</li><li>Help your team manage daily work, serve customers better, and support the business as it grows.</li></ul>
       </div>
       <div class="serve-col">
-        <h3><i style="--c:#c9b6f2" aria-hidden="true"></i>Practical AI</h3>
+        <h3><i style="--c:#a9cdec" aria-hidden="true"></i>Practical AI</h3>
         <p>Practical AI that grows with your business and keeps your team making the important decisions.</p>
         <ul aria-label="An Implementation might include"><li>AI is developing at a fast pace. Working with Eren keeps you at the frontier and grows with your business.</li><li>Improve efficiency by automating or supplementing tasks with AI. Gain deeper understanding, unique insight, and solutions to problems.</li><li>All data is kept private and secure. We believe in improving clients' businesses with Eren in an effective way that keeps your team making the important decisions.</li></ul>
       </div>

@@ -1,6 +1,6 @@
 /* Homepage audience and service section — visual-only study. */
-html[data-theme="light"] #serve{--sv-bg:#f4f3ee;--sv-ink:#152d3d;--sv-copy:#476171;--sv-panel:#fff;--sv-line:#cbdadf;--sv-accent:#28648c}
-html:not([data-theme="light"]) #serve{--sv-bg:#0e1c2b;--sv-ink:#f0f7f8;--sv-copy:#c2d6df;--sv-panel:#142b3d;--sv-line:#3c5868;--sv-accent:#a8d1f1}
+html[data-theme="light"] #serve{--sv-bg:#f6f5f1;--sv-ink:#0e2a4b;--sv-copy:#45525f;--sv-panel:#ffffff;--sv-line:#c3d0dc;--sv-accent:#17568f}
+html:not([data-theme="light"]) #serve{--sv-bg:#0e2a4b;--sv-ink:#eff4f9;--sv-copy:#c3d0dc;--sv-panel:#0e2a4b;--sv-line:#45525f;--sv-accent:#a9cdec}
 #serve{background:var(--sv-bg)!important;color:var(--sv-ink)!important;padding:clamp(80px,8vw,120px) 0!important}
 #serve .shell{max-width:1200px}
 #serve .serve-head{display:grid!important;grid-template-columns:1.1fr .9fr!important;gap:70px!important;align-items:end!important}
