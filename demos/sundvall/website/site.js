@@ -8,10 +8,10 @@ if(home){
 /* services */
 const PG=['roofing','repairs','storm','siding','gutters'],SV=[['Roof replacement','steel','We take it down to the boards, replace the soft ones, and build it back up in six layers.'],['Repairs and inspections','ridge','Leaks, lifted shingles, tired flashing. Many roofs need a morning, not a replacement.'],['Storm damage','storm','A same-week look after hail or wind, with photos you can send to your insurer.'],['Siding','siding','Fiber cement and engineered wood, trimmed properly at every corner and window.'],['Gutters','gutter','Six-inch seamless, sized to the roof that drains into them.']];
 $('#svl').innerHTML=SV.map(([n,i,d],k)=>`<li class="${k?'':'on'}"><button aria-expanded="${!k}">${n}</button><div class="d"><div><p>${d} <a href="${PG[k]}.html">More about this</a></p><img src="img/${i}.webp" alt="" loading="lazy"></div></div></li>`).join('');
-$('#svr').innerHTML=SV.map(([n,i],k)=>`<img src="img/${i}.webp" alt="" class="${k?'':'on'}">`).join('');
+$('#svr').innerHTML=SV.map(([n,i],k)=>`<img src="img/${i}.webp" alt="" loading="lazy" class="${k?'':'on'}">`).join('');
 let cur=0;sv=k=>{if(k===cur)return;const im=$$('#svr img');im.forEach(x=>x.classList.remove('was'));im[cur].classList.add('was');im[cur].classList.remove('on');im[k].classList.add('on');$$('#svl li').forEach((l,i)=>{l.classList.toggle('on',i===k);l.firstChild.setAttribute('aria-expanded',i===k)});cur=k;};
 /* materials, priced by the same estimator as the CRM */
-$('#pan').innerHTML=MT.map(([k,i,n,d],x)=>`<button class="${x===1?'on':''}" aria-pressed="${x===1}"><img src="img/${i}.webp" alt=""><span class="t"><b>${n}</b><span>${d}<br><i>${rng(k,26)}</i></span></span></button>`).join('');
+$('#pan').innerHTML=MT.map(([k,i,n,d],x)=>`<button class="${x===1?'on':''}" aria-pressed="${x===1}"><img src="img/${i}.webp" alt="" loading="lazy"><span class="t"><b>${n}</b><span>${d}<br><i>${rng(k,26)}</i></span></span></button>`).join('');
 const pn=b=>$$('#pan button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});$$('#pan button').forEach(b=>{b.onclick=()=>pn(b);b.onmouseenter=()=>wide.matches&&pn(b);b.onfocus=()=>pn(b)});
 /* work rail */
 const tr=$('#tr'),ar=()=>{$('#pv').disabled=tr.scrollLeft<8;$('#nx').disabled=tr.scrollLeft+tr.clientWidth>tr.scrollWidth-8};tr.onscroll=ar;ar();const mv=d=>tr.scrollBy({left:d*tr.clientWidth*.7,behavior:calm?'auto':'smooth'});$('#pv').onclick=()=>mv(-1);$('#nx').onclick=()=>mv(1);
