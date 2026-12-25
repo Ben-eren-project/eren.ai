@@ -1,4 +1,4 @@
-/* The contact page: one short form and one phone number (24 Dec 2026). */
+/* The contact page: one short form and one email address (24 Dec 2026). */
 :root{--g:#f6f5f1;--c:#fff;--i:#10233a;--s:#45525f;--f:#fff;--l:#7d8b9a;--b:#17568f;--bt:#fff;--ph:#566270;--bad:#a8231c;--sky:#e6eef6;--line:#dfe5ea;color-scheme:light}
 html:not([data-theme="light"]){--g:#0f1013;--c:#1a1c20;--i:#f3f2ee;--s:#b9bdc4;--f:#111317;--l:#71767f;--b:#f3f2ee;--bt:#0f1013;--ph:#969ba4;--bad:#f49a90;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -13,6 +13,8 @@ input,textarea{display:block;width:100%;font:inherit;color:var(--i);background:v
 #send,.ct-back{display:inline-block;margin-top:30px;font:500 16px/1 Inter,system-ui,sans-serif;color:var(--bt);background:var(--b);border:0;border-radius:30px;padding:19px 27px;cursor:pointer}#send:hover,.ct-back:hover{opacity:.86}#send:disabled{opacity:.6;cursor:default}
 .ct-err{margin:20px 0 0;color:var(--bad);font-weight:500}.ct-note a{text-decoration:underline}#done{margin-top:20px;color:var(--s);max-width:34em;font-size:17px}#done p{margin:0}
 .ct-who{margin:34px 0 0;display:flex;flex-direction:column}.ct-who b{font-size:18px;font-weight:500}.ct-who span,.ct-say{color:var(--s)}.ct-say{margin:20px 0 0;max-width:15em;font-size:17px;line-height:1.35}
-.ct-tel{display:inline-flex;align-items:center;gap:18px;margin-top:28px;background:var(--f);border-radius:30px;padding:3px 3px 3px 24px;font-weight:500;white-space:nowrap}.ct-tel span{width:42px;height:42px;border-radius:50%;background:var(--b);color:var(--bt);display:grid;place-items:center;transition:transform .15s}.ct-tel:hover span{transform:translateX(2px)}
+.ct-tel{display:inline-flex;align-items:center;gap:12px;margin-top:28px;max-width:100%;background:var(--f);border-radius:30px;padding:3px 3px 3px 20px;font-size:15px;font-weight:500;white-space:nowrap}.ct-tel span{flex:none;width:42px;height:42px;border-radius:50%;background:var(--b);color:var(--bt);display:grid;place-items:center;transition:transform .15s}.ct-tel:hover span{transform:translateX(2px)}
+@media(min-width:861px) and (max-width:1330px){.ct-side.ct-card{padding-inline:24px}.ct-tel{font-size:14px;padding-left:16px;gap:8px}}
+@media(max-width:350px){.ct-tel{font-size:13.5px;padding-left:14px;gap:6px}}
 @media(max-width:860px){nav .nav-in{padding:16px 18px}.ct{grid-template-columns:1fr;padding:8px 12px 48px;gap:12px}.ct-card{padding:28px 20px 26px}form{margin-top:30px}.ct h1,.ct h2{font-size:31px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
