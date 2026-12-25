@@ -63,3 +63,6 @@ html:not(#_) body .engagement-price strong{line-height:1.12!important;margin:6px
 /* no single word left on its own line */
 @media(min-width:901px){html:not(#_) body.page-growth:not(.hp-first-look) header.subhero>.shell{max-width:860px!important}html:not(#_) body.page-growth:not(.hp-first-look) header.subhero h1{max-width:none!important}}
 html:not(#_) body .ct-say{text-wrap:balance}
+html:not(#_) body .engagement-price strong small{font-family:Inter,system-ui,sans-serif;font-size:14px;color:#45525f}
+/* Services: the steps line up with the words above them */
+html:not(#_) body.hp-services header.hero .path{margin:36px 0 0!important;padding-left:0!important;width:100%!important;max-width:560px!important;justify-self:start!important}
