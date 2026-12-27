@@ -1,3 +1,32 @@
+/* eren-motion:start */
+/* Eren motion: one small set of moves for every site. No JavaScript, no library.
+   1 Press   a button dips to 97% while it's held, and comes back
+   2 Hover   colors ease, nothing jumps
+   3 Menu    opens out of its button, closes a little faster
+   4 Box     a dialog rises 10px as the page dims
+   5 Open    an answer slides in under its question, and the plus turns
+   6 Arrive  a new page or panel fades up 6px, once
+   Rules: only opacity, scale, translate and rotate move. Nothing loops. Nothing over .26s. Reduced motion turns it off. */
+:root{--m-out:cubic-bezier(.22,1,.36,1);--m-press:.97;--m-in:.24s;--m-off:.15s;--m-tint:.16s}
+:where(button,.btn,.b,.button,[role=button]){transition:scale .22s var(--m-out),background-color var(--m-tint) ease-out,color var(--m-tint) ease-out;-webkit-tap-highlight-color:transparent}
+:where(button,.btn,.b,.button,[role=button]):active:where(:not(:disabled,[aria-disabled=true])){scale:var(--m-press);transition-duration:.09s,var(--m-tint),var(--m-tint)}
+:where(input[type=checkbox],input[type=radio]){transition:scale .22s var(--m-out)}:where(input[type=checkbox],input[type=radio]):active{scale:.86}
+:where(label,summary,nav a){transition:background-color var(--m-tint) ease-out,color var(--m-tint) ease-out;-webkit-tap-highlight-color:transparent}
+/* menus: give the panel data-m="menu", and .is-open while it's open. The site's own CSS does display:none */
+[data-m=menu]{transform-origin:var(--m-from,top);opacity:0;translate:0 -6px;scale:.98;transition:opacity var(--m-off) ease-out,translate var(--m-off) ease-out,scale var(--m-off) ease-out,display var(--m-off) allow-discrete}
+[data-m=menu].is-open{opacity:1;translate:0 0;scale:1;transition-duration:var(--m-in);transition-timing-function:var(--m-out)}
+@starting-style{[data-m=menu].is-open{opacity:0;translate:0 -6px;scale:.98}}
+/* boxes */
+dialog,dialog::backdrop{opacity:0;transition:opacity var(--m-off) ease-out,translate var(--m-off) ease-out,scale var(--m-off) ease-out,overlay var(--m-off) allow-discrete,display var(--m-off) allow-discrete}
+dialog{translate:0 10px;scale:.98}dialog[open]{translate:0 0;scale:1}dialog[open],dialog[open]::backdrop{opacity:1;transition-duration:var(--m-in);transition-timing-function:var(--m-out)}
+@starting-style{dialog[open]{opacity:0;translate:0 10px;scale:.98}dialog[open]::backdrop{opacity:0}}
+/* questions */
+details[open]>:not(summary){animation:m-drop var(--m-in) var(--m-out) backwards}
+/* arrive: put data-m="arrive" on anything new */
+[data-m=arrive]{animation:m-rise var(--m-in) var(--m-out) backwards}
+@keyframes m-drop{from{opacity:0;translate:0 -6px}}@keyframes m-rise{from{opacity:0;translate:0 6px}}@keyframes m-fade{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after,::backdrop{transition:none!important;animation:none!important}}
+/* eren-motion:end */
 @font-face{font-family:Caslon;src:url(fonts/caslon.woff);font-weight:400 700;font-display:block}
 @font-face{font-family:Caslon;src:url(fonts/caslon-i.woff);font-weight:400 700;font-style:italic;font-display:block}
 @font-face{font-family:Sans;src:url(fonts/isans.woff);font-weight:400 700;font-display:block}
