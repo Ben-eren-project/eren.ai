@@ -128,3 +128,6 @@ dialog{--soft:#624a62;color:var(--ink)}
 /* where the shared motion meets the office */
 main>:not(.ix,.skip),.ix>.mg,.ix>.pn,.ix>.ml{animation:m-rise .22s var(--m-out) backwards}.tk .t{animation:m-rise .26s var(--m-out) backwards}.tk .t:nth-child(2){animation-delay:.04s}.tk .t:nth-child(3){animation-delay:.08s}.tk .t:nth-child(n+4){animation-delay:.12s}
 .op button,.ty button{--m-press:.985}.x,.cm button{--m-press:.9}.sd a:active,.itb a:active,.ml a:active{scale:.985}.sd a,.itb a,.ml a{transition:scale .22s var(--m-out),background-color .16s ease-out,color .16s ease-out}
+/* following one party */
+.fw{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 24px;align-items:center;background:var(--paper);color:var(--ink);padding:14px clamp(16px,4vw,56px);border-bottom:6px solid var(--heat)}.fw h2{font-size:24px}.fw p{color:#4c3350}.fw .fwn{font-size:15px;white-space:nowrap}.fw .fwn b{font:400 44px/1 Anton;color:var(--ink);margin-right:4px}.fw .bs{align-items:center;gap:6px 16px}
+@media(max-width:760px){.fw{grid-template-columns:auto minmax(0,1fr)}.fw .bs{grid-column:1/-1}.fw .bs .b{flex:1 1 100%}.fw .un{padding-inline:0}.fw .x{margin-left:auto}}@media print{.fw{display:none}}
