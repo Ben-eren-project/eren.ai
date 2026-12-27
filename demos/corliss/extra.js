@@ -2,29 +2,6 @@
 (() => {
  const get=(s,root=document)=>root.querySelector(s)
  const watch=(el,fn)=>{new MutationObserver(fn).observe(el,{childList:true,subtree:true});fn()}
- const fc=get('[data-fc]')
- if(fc){
-   const herd=get('[data-herd]',fc),slider=get('input',fc),cursor=get('.cursor',fc)
-   function update(){
-     const pos=+slider.value/+slider.max
-     cursor.textContent=slider.getAttribute('aria-valuetext')
-     cursor.style.left=`calc(${pos*100}% + ${(0.5-pos)*62}px)`
-     const left=herd.querySelectorAll('svg:not(.go)').length
-     for(const [i,el] of [...herd.children].entries())el.style.setProperty('--lag',Math.min(165,Math.abs(i-left)*5)+'ms')
-   }
-   watch(get('[data-fca]',fc),update)
-   const seek=e=>{
-     const {left,width}=herd.getBoundingClientRect()
-     const next=Math.round((e.clientX-left)/width*slider.max)
-     if(next!==+slider.value){slider.value=next;slider.dispatchEvent(new Event('input',{bubbles:true}))}
-   }
-   herd.addEventListener('pointerdown',e=>{
-     if(!e.isPrimary||e.button!==0)return
-     herd.setPointerCapture(e.pointerId)
-     seek(e)
-   })
-   herd.addEventListener('pointermove',e=>{if(herd.hasPointerCapture(e.pointerId))seek(e)})
- }
  const heads=get('#heads')
  if(heads)heads.addEventListener('input',()=>get('[for=heads]:is(output)').value=heads.value)
  const check=get('#check'),toggle=get('[data-pm]')
