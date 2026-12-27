@@ -784,3 +784,6 @@ body:has(.check.open):before{content:'';position:fixed;inset:0;background:#25092
 @media(max-width:700px){.gone{grid-template-columns:1fr}.say{padding:56px 0;justify-items:center}.say>div{width:90%}.gone h2{font-size:19vw}.see{order:-1;min-height:0;height:64vw}.stamp{left:auto;right:5%;bottom:-24px;transform:rotate(-4deg);min-width:0;padding:20px 24px 12px}.stamp b{font-size:72px}.gone{overflow:visible}.how{font-size:17px;min-height:3em}
 [data-cp] h2{font-size:32px}.board{grid-template-columns:1fr;margin-top:16px}.names button{font-size:12.6vw}.about article{min-height:330px;align-content:start}.names button{--m-press:.99}.cooked{padding:40px 8%;min-height:0}}
 @media(max-width:359px){.ticks span:nth-child(even):not(.on){display:none}.ticks .on+span,.ticks span:has(+.on){display:none}.ticks{font-size:12px}}
+/* the hero film sits exactly where the photo is, and shows only while it plays */
+.fire .film{position:absolute;top:0;left:0;opacity:0;pointer-events:none;transition:opacity .7s linear}.fire .film.on{opacity:1;transition-duration:.18s}
+@media print{.film{display:none}}
