@@ -1,22 +1,30 @@
 'use strict';
-const {DAYS,PRODUCTS,money}=SR;
-const menuButton=document.querySelector('.mobile-menu');
-menuButton?.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');document.querySelector('.header nav').classList.toggle('open',open)});
-document.querySelectorAll('.header nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('.header nav').classList.remove('open');menuButton?.setAttribute('aria-expanded','false')}));
-if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-motion');const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');observer.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));}
-function makeTabs(parent,onChange,selected){parent.innerHTML=DAYS.map((d,i)=>`<button type="button" role="tab" id="day-${i}" aria-selected="${i===selected}" tabindex="${i===selected?0:-1}" aria-controls="day-panel">${d.slice(0,3).toUpperCase()}</button>`).join('');const buttons=[...parent.children];buttons.forEach((b,i)=>{b.addEventListener('click',()=>onChange(i));b.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(i+1)%5;if(e.key==='ArrowLeft')next=(i+4)%5;if(e.key==='Home')next=0;if(e.key==='End')next=4;if(next!==undefined){e.preventDefault();onChange(next);buttons[next].focus()}})});}
-function updateTabs(parent,day){[...parent.children].forEach((b,i)=>{b.setAttribute('aria-selected',String(i===day));b.tabIndex=i===day?0:-1})}
+(function(){
+const {DAYS,DATES,NEXT,PRODUCTS,money}=SR,$=q=>document.querySelector(q);
+const btn=$('.mobile-menu'),nav=$('.header nav');
+if(btn){const set=o=>{nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',String(o));btn.setAttribute('aria-label',o?'Close menu':'Open menu')};
+ btn.addEventListener('click',()=>set(!nav.classList.contains('open')));nav.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){set(false);btn.focus()}})}
+let s=SR.load(),b=SR.bag();
+function badge(){const n=b?SR.count(b.items):0,x=$('.bagn');if(x){x.hidden=!n;x.textContent=n}
+ const bar=$('.bagbar');if(bar){bar.hidden=!n;if(n)bar.querySelector('span').textContent=`${n} for ${DAYS[b.day]}, ${money(SR.total(b.items,s))}`;document.body.classList.toggle('has-bag',!!n)}}
 if(document.body.dataset.page==='home'){
- const tabs=document.querySelector('.day-tabs'),panel=document.querySelector('#day-panel');
- const notes=['Seeds, slow dough and cardamom sugar. A good way to find your Wednesday rhythm.','A leaf-shaped fougasse, a handful of olives, and a little rosemary for the table.','The dark, caraway-flecked rye has its day. Get in early, or put your name on one.','Challah, seeded rye and cardamom knots. Leave a little room in the bread bag.','A slower start. Country sourdough and butter croissants, from eight until noon.'];
- const state=SR.load();function stock(p,day){const n=SR.left(state,p.id,day);return n?(n<6?`Only ${n} left to order`:`${n} left to order`):'At the counter only'}
- function renderDay(day){updateTabs(tabs,day);panel.setAttribute('aria-labelledby',`day-${day}`);panel.innerHTML=PRODUCTS.filter(p=>p.days.includes(day)).map((p,i)=>`<article class="bake-item" style="animation-delay:${i*45}ms"><div><h3>${p.name}</h3><p>${p.desc}</p></div><div class="time"><small>OUT OF THE OVEN</small>${day===4?'8:00 AM':p.time}<br>${money(p.price)}<b>${stock(p,day)}</b></div></article>`).join('');document.querySelector('#big-day').innerHTML=`${DAYS[day].slice(0,-3)}<span>day.</span>`;document.querySelector('#day-note').textContent=notes[day];}
- makeTabs(tabs,renderDay,2);renderDay(2);
- document.querySelector('#full-menu').innerHTML=PRODUCTS.map(p=>`<article class="menu-item"><h3>${p.name}</h3><span class="menu-price">${money(p.price)}</span><p>${p.desc}</p><small>${p.note}</small></article>`).join('');
- const loaf=(x,y,angle=0)=>`<g transform="translate(${x} ${y}) rotate(${angle})"><path d="M-39 15 Q-47-23-17-31 Q17-46 38-15 Q48 13 27 21 Q-8 30-39 15Z" fill="#b47e4c" stroke="#6d452f" stroke-width="1.5"/><path d="M-24 7Q-11-17-8-24 M-7 14Q6-11 9-26 M10 15Q25-4 24-15" fill="none" stroke="#f2dfb5" stroke-width="5" stroke-linecap="round"/><path d="M-35 13Q-13 25 28 15" fill="none" stroke="#8b5937"/></g>`;
- function shelf(full){let bread='';if(full){[100,230,365,495].forEach((x,i)=>bread+=loaf(x,100,i%2?10:-7));[100,230,365,495].forEach((x,i)=>bread+=loaf(x,213,i%2?-5:8));}else{bread='<g transform="translate(440 147)"><path d="M-37-35H37L46 83H-46Z" fill="#c29d6c" stroke="#805c3e"/><path d="M-37-35L-23-53H25L37-35" fill="#d5b789" stroke="#805c3e"/><rect x="-28" y="-8" width="56" height="43" fill="#f5ecd5"/><text x="0" y="10" text-anchor="middle" fill="#632c26" font-family="Georgia" font-size="13">saved</text><text x="0" y="24" text-anchor="middle" fill="#632c26" font-family="Georgia" font-size="10">for you.</text></g><g fill="#b89166"><circle cx="110" cy="123" r="2"/><circle cx="128" cy="121" r="1.5"/><circle cx="250" cy="234" r="2"/><circle cx="310" cy="232" r="1"/></g>';}
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 290" preserveAspectRatio="xMidYMid slice"><rect width="600" height="290" fill="#e8dcc5"/><path d="M0 130H600M0 243H600" stroke="#78583e" stroke-width="8"/><path d="M0 136H600M0 249H600" stroke="#ceb692" stroke-width="4"/>${bread}</svg>`;}
- document.querySelector('.full-shelf').innerHTML=shelf(true);document.querySelector('.empty-shelf').innerHTML=shelf(false);
- document.querySelector('#shelf-range').addEventListener('input',e=>{const n=Number(e.target.value);document.querySelector('.full-shelf').style.clipPath=`inset(0 ${100-n}% 0 0)`;document.querySelector('.shelf-divider').style.left=n+'%';document.querySelector('#shelf-value').textContent=`${n}% of the early shelf visible`});
-}
-document.addEventListener('touchstart',()=>{},{passive:true});/* lets iPhones show a button being pressed */
+ const open=NEXT.filter(i=>!SR.closed(s,i)),tabs=$('.day-tabs'),panel=$('#day-panel');
+ if(b&&!open.includes(b.day))b=SR.bag(null);
+ let day=b?b.day:open[0];
+ $('#next').textContent=DAYS[open[0]];
+ tabs.innerHTML=open.map(i=>`<button type="button" role="tab" id="d${i}" data-d="${i}" aria-controls="day-panel">${DAYS[i].slice(0,3)}<span class="sr">${DAYS[i].slice(3)}</span></button>`).join('');
+ const has=id=>b&&b.day===day?b.items[id]||0:0;
+ const cards=()=>PRODUCTS.map(p=>SR.now(s,p.id)).filter(p=>p.days.includes(day)&&!p.off).map(p=>{const l=SR.left(s,p.id,day),q=Math.min(has(p.id),l);
+  return `<article class="bread ${l?'':'gone'}"><img src="assets/${p.id}.webp" width="640" height="640" loading="lazy" alt="${p.name}"><div class="bread-h"><h3>${p.name}</h3><span>${money(p.price)}</span></div><p>${p.desc}</p><div class="bread-f"><span class="stock ${l<6?'low':''}">${l?(l<6?`Only ${l} left`:`${l} left`):'Sold out'}</span>${!l?'':q?`<div class="quantity"><button type="button" data-q="-1" data-id="${p.id}" aria-label="One less ${p.name}">−</button><output>${q}</output><button type="button" data-q="1" data-id="${p.id}" aria-label="One more ${p.name}" ${q<Math.min(l,SR.MAXEACH)?'':'disabled'}>+</button></div>`:`<button type="button" class="add" data-q="1" data-id="${p.id}">Add<span class="sr"> ${p.name}</span></button>`}</div></article>`}).join('');
+ function draw(){[...tabs.children].forEach(t=>{const on=+t.dataset.d===day;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1});panel.setAttribute('aria-labelledby','d'+day);
+  $('#week-h').textContent=`${DAYS[day]}’s bake`;$('#week-p').textContent=`${DATES[day]}. Order by 8 PM the night before.`;panel.innerHTML=`<div class="breads">${cards()}</div>`;badge()}
+ const pick=d=>{day=d;draw()};
+ tabs.addEventListener('click',e=>{const t=e.target.closest('[data-d]');if(t)pick(+t.dataset.d)});
+ tabs.addEventListener('keydown',e=>{const i=open.indexOf(day),n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:open.length-1}[e.key];if(n===undefined)return;e.preventDefault();pick(open[(n+open.length)%open.length]);$('#d'+day).focus()});
+ panel.addEventListener('click',e=>{const t=e.target.closest('[data-q]');if(!t)return;const id=t.dataset.id,dq=t.dataset.q;if(!b||b.day!==day)b={day,items:{}};const n=(b.items[id]||0)+ +dq;if(n>0)b.items[id]=Math.min(n,SR.left(s,id,day),SR.MAXEACH);else delete b.items[id];b=SR.bag(SR.count(b.items)?b:null);draw();(panel.querySelector(`[data-id="${id}"][data-q="${dq}"]:not(:disabled)`)||panel.querySelector(`[data-id="${id}"]`))?.focus()});
+ const fresh=()=>{s=SR.load();b=SR.bag();draw()};addEventListener('storage',fresh);addEventListener('pageshow',e=>{if(e.persisted)fresh()});
+ draw();
+}else badge();
+document.addEventListener('touchstart',()=>{},{passive:true}); /* lets iPhones show a button being pressed */
+})();
