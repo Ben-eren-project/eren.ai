@@ -30,7 +30,7 @@
     };
     var top = document.querySelector('header'), home = top ? top.parentElement : document.querySelector('main');
     if (home) [].slice.call(home.children).filter(function (e) { return e !== top && e.tagName !== 'NAV' && e.tagName !== 'FOOTER' && !e.matches('.eh-band'); }).forEach(function (e) { walk(e, 0); });
-    document.addEventListener('focusin', function (e) { var r = e.target.closest && e.target.closest('.es-r,.es-f,.es-w'); if (r) { shown.unobserve(r); r.classList.remove('es-r', 'es-f', 'es-w'); whole(r); } });
+    document.addEventListener('focusin', function (e) { var r = e.target.closest && e.target.closest('.es-r,.es-f,.es-w'); if (r && !r.classList.contains('es-in')) { shown.unobserve(r); r.classList.remove('es-r', 'es-f', 'es-w'); whole(r); } });
   }
 
 
