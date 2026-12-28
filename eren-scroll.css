@@ -1,0 +1,9 @@
+/* Sections coming in as you scroll: headline words rise in turn, blocks rise, pictures fade. Once each. eren-scroll.js adds the classes, so without it everything simply shows. */
+.es-w .es-i{display:inline-block;opacity:0;translate:0 20px}.es-r{opacity:0;translate:0 20px}.es-f{opacity:0}
+.es-w.es-in .es-i{opacity:1;translate:0 0;transition:opacity .55s cubic-bezier(.22,1,.36,1) calc(var(--i)*55ms),translate .7s cubic-bezier(.22,1,.36,1) calc(var(--i)*55ms)}
+.es-r.es-in{opacity:1;translate:0 0;transition:opacity .55s cubic-bezier(.22,1,.36,1) var(--d,0ms),translate .7s cubic-bezier(.22,1,.36,1) var(--d,0ms)!important}
+.es-f.es-in{opacity:1;transition:opacity .9s ease-out!important}
+@media print{.es-r,.es-f,.es-w .es-i{opacity:1!important;translate:none!important}}
+@media(prefers-reduced-motion:reduce){.es-r,.es-f,.es-w .es-i{opacity:1!important;translate:none!important}}
+/* From one section to the next: where the color changes, the new section slides up over the last one as a sheet with rounded corners, and the last one moves a little slower. */
+.es-over{position:relative;z-index:1}.es-lip{position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:32px;border-radius:32px 32px 0 0;pointer-events:none}

@@ -1,0 +1,7 @@
+/* How Eren's buttons and links move. One small set for every page: a press dips the button to 97%, the color eases, the arrow nudges the way it points. Reduced motion turns the movement off. */
+:root{--mo:cubic-bezier(.22,1,.36,1)}
+:is(.btn,.ac-button,.eh-primary,.how-btn,.step-next,.send,.tab,.oj-btn,.nav-menu,button){transition:background-color .18s ease-out,color .18s ease-out,border-color .18s ease-out,scale .22s var(--mo)!important}
+:is(.btn,.ac-button,.eh-primary,.how-btn,.step-next,.send,.tab,.oj-btn,.nav-menu,button):active{scale:.97;transition-duration:.09s!important}
+.mo-a{display:inline-block;transition:translate .22s var(--mo)}
+@media(hover:hover){a:hover .mo-a{translate:4px 0}a:hover .mo-a.up{translate:3px -3px}a:hover .mo-a.dn{translate:0 4px}}
+@media(prefers-reduced-motion:reduce){.mo-a,:is(.btn,.ac-button,.eh-primary,.how-btn,.step-next,.send,.tab,.oj-btn,.nav-menu,button){transition:none!important;translate:0 0!important;scale:1!important}}
