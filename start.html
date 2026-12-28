@@ -6,14 +6,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
 
-<meta name="description" content="Tell Eren what you want to improve. Request a free First Look or discuss an AI Implementation. No payment or booking is made by submitting this form.">
+<meta name="description" content="Tell Eren what you want to improve. Request a free First Look or discuss a website project. No payment or booking is made by submitting this form.">
 <link rel="canonical" href="https://erenforbusiness.com/start.html">
 <link rel="icon" href="img/brand/favicon-96.png?v=2" type="image/png" sizes="96x96"><link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" sizes="180x180">
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Eren for Business">
 <meta property="og:title" content="Contact Eren | Discuss Your Business">
-<meta property="og:description" content="Tell Eren what you want to improve. Request a free First Look or discuss an AI Implementation. No payment or booking is made by submitting this form.">
+<meta property="og:description" content="Tell Eren what you want to improve. Request a free First Look or discuss a website project. No payment or booking is made by submitting this form.">
 <meta property="og:url" content="https://erenforbusiness.com/start.html">
 <meta property="og:image" content="https://erenforbusiness.com/social-card-hawk.jpg">
 <meta property="og:image:width" content="1200">
@@ -63,8 +63,8 @@
   var API="https://eren-ops.onrender.com";
   var kinds={
     look:{ey:"First Look · Free",title:"Request a free First Look",ask:"What would you like us to look at? Add your website if you have one.",line:"What they want looked at",source:"first-look"},
-    diagnose:{ey:"Package 1 · Eren AI Implementation",title:"Discuss an AI Implementation",ask:"What part of the work should AI take on? Add your website if you have one.",line:"Work for AI to take on",source:"diagnose"},
-    build:{ey:"Next project · Existing clients",title:"Discuss your next project",ask:"What should AI take on next?",line:"Change requested",source:"build"}
+    diagnose:{ey:"Package 1 · Eren website project",title:"Discuss a website project",ask:"Should it take bookings, orders or requests? Add your website if you have one.",line:"What the website should take",source:"diagnose"},
+    build:{ey:"Next project · Existing clients",title:"Discuss your next project",ask:"What would you like to add or change next?",line:"Change requested",source:"build"}
   };
   var q=new URLSearchParams(location.search), p=q.get("package");
   var kind=kinds[{implementation:"diagnose",diagnose:"diagnose",care:"build",next:"build",build:"build"}[p]||"look"];
@@ -86,7 +86,7 @@
     err.hidden=true;
     var msg=v("message"), web=(msg.match(/(?:https?:\/\/|www\.)[^\s,<>]+/i)||[""])[0].replace(/[.)]+$/,"").slice(0,500);
     var notes=["Package requested: "+kind.ey]; if(msg) notes.push(kind.line+": "+msg);
-    if(kind===kinds.look) notes.push("Offer requested: Free First Look only. No paid Implementation agreed.");
+    if(kind===kinds.look) notes.push("Offer requested: Free First Look only. No paid project agreed.");
     var src=window.ErenLeadSource&&window.ErenLeadSource.read(); if(src) notes.push("Tagged visit source (not verified identity): "+src.source+"; campaign: "+src.campaign);
     btn.disabled=true; btn.textContent="Sending…";
     fetch(API+"/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({business_name:v("business"),website:web,contact_name:v("you"),email:v("email"),phone:"",preferred_contact:"",focus:kind.ey,notes:notes.join("\n\n"),source:"start.html:"+kind.source})})
