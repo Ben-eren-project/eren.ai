@@ -2,7 +2,7 @@
 
 > Eren builds websites for established small businesses that take the booking, the order or the request, and hand it to the owner ready to go. Based in Rockford, Illinois; works with owners online. Founder: Ben.
 
-How it works: a free 15-minute First Look, then a website project (from $3,500, one fixed price agreed first): a booking, ordering or request website, planned, built, tested on a phone and handed over. No monthly fees, and the client owns it. Existing software is checked first, and configuring or connecting it is compared with building something new. Workflow, custom software and practical AI projects have the same terms and the same starting price, first or later. AI is added only where it fits, and a person approves what it drafts before anything goes out.
+How it works: a free 15-minute First Look, then a website project (from $3,500, one fixed price agreed first): a booking, ordering or request website of up to five pages, planned, built, tested on a phone and handed over. No monthly fees, and the client owns it. Existing software is checked first, and configuring or connecting it is compared with building something new. Workflow, custom software and practical AI projects have the same terms and the same starting price, first or later. AI is added only where it fits, and a person approves what it drafts before anything goes out.
 
 ## Services
 - [Services](https://erenforbusiness.com/services.html): booking, ordering and request websites; workflow, connected tools and custom software; practical AI. Each has a working fictional demo

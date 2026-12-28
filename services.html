@@ -183,7 +183,29 @@ footer .brand svg{width:26px;height:26px;flex:none}footer .brand{display:inline-
 <link rel="stylesheet" href="dimensional-heroes.css">
 <link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="eren-sea.css?v=space">
 <style>.sv-feature{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(22px,3.4vw,48px);align-items:center;margin:0 0 clamp(52px,6vw,84px)}.sv-shot{display:block;border:1px solid rgba(138,152,168,.35);overflow:hidden}.sv-shot img{display:block;width:100%;height:auto}.sv-feature h3{margin:8px 0 14px}.sv-feature p{max-width:34em}.sv-feature .go{margin-top:20px}@media(max-width:800px){.sv-feature{grid-template-columns:1fr}}</style>
-<link rel="stylesheet" href="eren-motion.css"><script src="eren-motion.js" defer></script><link rel="stylesheet" href="eren-scroll.css"><script src="eren-scroll.js" defer></script></head>
+<link rel="stylesheet" href="eren-motion.css"><script src="eren-motion.js" defer></script><link rel="stylesheet" href="eren-scroll.css"><script src="eren-scroll.js" defer></script><style>.yg h4,.sv-feature h4{font:600 14px/1.5 Inter,sans-serif;letter-spacing:0;margin:20px 0 4px;color:var(--ink)}
+.yg ul,.jb{list-style:none;margin:0;padding:0;font-size:15px}
+.yg li,.jb li{padding:8px 0;border-top:1px solid var(--line);line-height:1.5}
+.jb{margin-bottom:24px}
+.jb .tlink{border-bottom-color:transparent}
+.jb .tlink:hover,.jb .tlink:focus-visible{border-bottom-color:currentColor}
+.yg li .tlink{font-size:inherit}
+.services-content .card{grid-template-rows:subgrid;grid-row:span 6;row-gap:0}
+.services-content .work{row-gap:0}
+.sv-every{margin:40px 0 0;max-width:76ch;font-size:16px;text-wrap:pretty}
+.services-content .sv-feature{align-items:start;grid-template-rows:auto 1fr;row-gap:0!important}
+.sv-feature>div:not(.yg){grid-row:1/3;grid-column:2}
+.sv-feature>.sv-shot{grid-row:1;grid-column:1}
+.sv-feature>.yg{grid-row:2;grid-column:1}
+.sv-feature.flip>div:not(.yg){grid-column:1}
+.sv-feature.flip>.sv-shot,.sv-feature.flip>.yg{grid-column:2}
+html:not(#_) body.hp-services:not(#_) .services-content .sv-feature{row-gap:0!important}
+.sv-feature .kind{margin-top:0}
+.sv-feature .jb{margin-bottom:0}
+.sv-feature .yg ul{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+.sv-feature .yg li{max-width:none}
+@media(max-width:900px){.services-content .card{grid-template-rows:none;grid-row:auto}.services-content .work{row-gap:56px}}@media(max-width:800px){.services-content .sv-feature{grid-template-rows:none}.sv-feature.sv-feature>*{grid-row:auto!important;grid-column:1!important}.sv-feature.flip .sv-shot{order:0}.sv-feature .yg ul{grid-template-columns:1fr}.sv-feature>div:not(.yg){margin-top:24px}}</style>
+</head>
 <body class="hp-preview hp-services" id="top"><a class="skip-link" href="#main">Skip to content</a>
 <nav aria-label="Main">
 <div class="nav-in">
@@ -227,7 +249,8 @@ footer .brand svg{width:26px;height:26px;flex:none}footer .brand{display:inline-
 <p class="kind">Salons, venues, lessons, boarding, restaurants</p>
 <h3>Booking website</h3>
 <div><p class="say">“I’m still booking people by text.”</p>
-<p class="get">Customers see what’s open, pick a time and pay a deposit if you want one. Reminders go out for you, and every booking lands in one place.</p></div>
+<p class="get">Customers see what’s open and pick a time. Every booking lands in one place.</p></div>
+<div class="yg"><h4>What you get</h4><ul><li>Up to five pages, booking page included</li><li>Your open times, which you can change</li><li>Deposits, if you want them</li><li>Confirmations and reminders</li></ul></div>
 <div><p class="go"><a class="tlink" href="demos/corliss/">Open the demo: The Corliss, a steakhouse</a></p>
 <details><summary>What’s checked and what’s not included</summary><dl><dt>Typical checks</dt><dd>A test booking from a phone lands where you’ll see it, a taken time can’t be booked twice, the reminder arrives, and you can change your open times yourself.</dd><dt>Not included</dt><dd>Promised bookings or search rankings, card processing fees, or replacing booking software that already works.</dd></dl></details></div>
 </article>
@@ -236,7 +259,8 @@ footer .brand svg{width:26px;height:26px;flex:none}footer .brand{display:inline-
 <p class="kind">Bakeries, farm markets, caterers, shops</p>
 <h3>Ordering website</h3>
 <div><p class="say">“Orders come in by text, phone and paper.”</p>
-<p class="get">Customers order ahead and pay, and can’t buy what you’ve run out of. You get <a class="tlink" href="demos/second-rise/bakery.html">one list</a> of what to make and who’s picking it up.</p></div>
+<p class="get">Customers order ahead and pay, and can’t buy what you’ve run out of.</p></div>
+<div class="yg"><h4>What you get</h4><ul><li>Up to five pages, order page included</li><li>Your items, prices and stock, which you can change</li><li>Payment online</li><li><a class="tlink" href="demos/second-rise/bakery.html">One list</a> of what to make and who’s picking it up</li></ul></div>
 <div><p class="go"><a class="tlink" href="demos/second-rise/">Open the demo: Second Rise, a bakery</a></p>
 <details><summary>What’s checked and what’s not included</summary><dl><dt>Typical checks</dt><dd>A test order from a phone reaches your list, sold-out items can’t be ordered, the total is right, and you can change items, prices and stock yourself.</dd><dt>Not included</dt><dd>Card processing fees, delivery drivers, or shipping and large catalogs unless they’re in the scope.</dd></dl></details></div>
 </article>
@@ -245,24 +269,26 @@ footer .brand svg{width:26px;height:26px;flex:none}footer .brand{display:inline-
 <p class="kind">Trades, custom shops, anyone who quotes first</p>
 <h3>Request website</h3>
 <div><p class="say">“The first call is just me asking questions.”</p>
-<p class="get">The form asks what you’d ask: the job, the address and how soon. Each request reaches the right person, ready to price.</p></div>
+<p class="get">The form asks what you’d ask, so each request arrives ready to price.</p></div>
+<div class="yg"><h4>What you get</h4><ul><li>Up to five pages, request page included</li><li>A form with your questions: the job, the address, how soon</li><li>Urgent requests marked</li><li>Each request sent to the right person</li></ul></div>
 <div><p class="go"><a class="tlink" href="demos/sundvall/">Open the demo: Sundvall, a roofing company</a></p>
 <details><summary>What’s checked and what’s not included</summary><dl><dt>Typical checks</dt><dd>A test request arrives with every detail you asked for, a missing one gets asked for, an urgent one stands out, and it reaches the right person.</dd><dt>Not included</dt><dd>Prices given without your yes, promised leads, or replacing job software that already works.</dd></dl></details></div>
 </article>
 </div>
+<p class="sv-every">Every website is tested on a real phone and comes with training, written instructions and 30 days of fixes. If you need more than five pages, we quote the bigger site before work starts.</p>
 <div class="head sv-second">
 <h2>The work behind the website</h2>
-<p>These can follow a website or be your first project. Same terms, and the same starting price.</p>
+<p>Each project takes on one job, before or after a website, at the same starting price. Training, written instructions and 30 days of fixes are included.</p>
 </div>
 <article class="sv-feature" id="workflow">
 <a class="sv-shot" href="demos/sundvall/crm/" aria-label="Open the demo: the roofing office"><img src="img/demos/sundvall-office.webp" width="1720" height="1075" loading="lazy" alt="The Sundvall Roofing demo office on a Tuesday morning, with what to decide today, money owed and where each crew is"></a>
-<div><p class="kind">Workflow and software</p><h3>Connected tools and custom software</h3><p class="say">“We enter the same thing three times.”</p><p>We follow one real job from start to finish, then fix it the cheapest way that works: set up the software you have, connect two tools, or build one around how you operate. Everyone ends up working from the same record.</p><p class="go"><a class="tlink" href="demos/sundvall/crm/">Open the demo: the roofing office</a></p>
-<details><summary>What’s checked and what’s not included</summary><dl><dt>Typical checks</dt><dd>The normal case, the missing-information case and the exception each behave as agreed, nothing happens without the approval you set, and your nominated team member can carry out the agreed routine tasks using the handover.</dd><dt>Not included</dt><dd>Connections we haven’t confirmed your plan allows, replacing software that works, or anything that sends, pays or decides on its own.</dd></dl></details></div>
+<div><p class="kind">Trades and offices where several people touch each job</p><h3>Workflow and software</h3><p class="say">“We enter the same thing three times.”</p><p>We set up the software you have, connect two tools, or build one, whichever is the cheapest that works.</p><h4>Jobs we can take on</h4><ul class="jb"><li><a class="tlink" href="demos/sundvall/crm/#/inbox">A website request becomes a job, with nothing retyped</a></li><li><a class="tlink" href="demos/sundvall/crm/#/money">The signed estimate becomes the bill</a></li><li><a class="tlink" href="demos/sundvall/crm/#/schedule">Everyone works from one schedule</a></li></ul><p class="go"><a class="tlink" href="demos/sundvall/crm/">Open the demo: the roofing office</a></p></div>
+<div class="yg"><h4>What you get</h4><ul><li>One job, mapped from start to finish</li><li>The tools set up, connected or built</li><li>Approvals where you want them</li><li>Tests on normal, missing and unusual cases</li></ul><details><summary>What’s checked and what’s not included</summary><dl><dt>Typical checks</dt><dd>The normal case, the missing-information case and the exception each behave as agreed, nothing happens without the approval you set, and your nominated team member can carry out the agreed routine tasks using the handover.</dd><dt>Not included</dt><dd>Connections we haven’t confirmed your plan allows, replacing software that works, or anything that sends, pays or decides on its own.</dd></dl></details></div>
 </article>
 <article class="sv-feature flip" id="ai">
 <a class="sv-shot" href="demos/corliss/office/#/inbox" aria-label="Open the demo: the steakhouse inbox"><img src="img/demos/corliss-inbox.webp" width="1920" height="1200" loading="lazy" alt="The inbox in the Corliss demo office, with an email read, a plan suggested and a reply waiting for approval"></a>
-<div><p class="kind">Practical AI</p><h3>AI inside one defined job</h3><p class="say">“Staff keep asking the same questions.”</p><p>AI reads what comes in, fills in the record and writes the first draft, using only information you’ve approved. A person on your team says yes before anything goes out.</p><p class="go"><a class="tlink" href="demos/corliss/office/#/inbox">Open the demo: the steakhouse inbox</a></p>
-<details><summary>What’s checked and what’s not included</summary><dl><dt>Typical checks</dt><dd>Test agreed examples, missing information and incorrect or misleading requests. Record unsupported answers and other failures, agree what is acceptable, and have your reviewer sign off before use.</dd><dt>Not included</dt><dd>Unreviewed customer messages, autonomous spending or promises of error-free output.</dd></dl></details></div>
+<div><p class="kind">Owners who answer the same messages every day</p><h3>Practical AI</h3><p class="say">“I answer the same questions every day.”</p><p>AI writes the first draft from information you’ve approved. A person on your team says yes before anything goes out.</p><h4>Jobs we can take on</h4><ul class="jb"><li><a class="tlink" href="demos/corliss/office/#/inbox">Read each new message and draft the reply</a></li><li><a class="tlink" href="demos/sundvall/crm/#/notes/H17">Turn site notes into a draft estimate</a></li><li><a class="tlink" href="demos/sundvall/crm/#/today">Write a morning list of what needs a decision</a></li></ul><p class="go"><a class="tlink" href="demos/corliss/office/#/inbox">Open the demo: the steakhouse inbox</a></p></div>
+<div class="yg"><h4>What you get</h4><ul><li>One job, set up in the tools you use</li><li>Your services, prices and rules, written down and approved by you</li><li>A step where a person approves the draft</li><li>Tests on your own examples, with the misses written down</li></ul><details><summary>What’s checked and what’s not included</summary><dl><dt>Typical checks</dt><dd>Test agreed examples, missing information and incorrect or misleading requests. Record unsupported answers and other failures, agree what is acceptable, and have your reviewer sign off before use.</dd><dt>Not included</dt><dd>Unreviewed customer messages, autonomous spending or promises of error-free output.</dd></dl></details></div>
 </article>
 <p class="fict">Every business in these demos is made up, and the AI in them is simulated. They show how the work runs, not client results.</p>
 
